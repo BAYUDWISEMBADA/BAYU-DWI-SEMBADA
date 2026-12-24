@@ -1,4 +1,85 @@
-import type {CartItem, CustomerCheckoutInfo, Product, ShippingMethod, StoreSettings} from '../types.ts';
+import type {
+  CartItem,
+  CustomerCheckoutInfo,
+  InstantCourierId,
+  Product,
+  ShippingMethod,
+  StoreSettings,
+} from '../types.ts';
+
+export interface InstantCourierInfo {
+  id: InstantCourierId;
+  name: string;
+  shortName: string;
+  badgeText: string;
+  brandBg: string;
+  brandText: string;
+  accentBorder: string;
+  description: string;
+  appUrl: string;
+  secondaryUrlLabel?: string;
+}
+
+export const INSTANT_COURIERS: InstantCourierInfo[] = [
+  {
+    id: 'spx_instant',
+    name: 'SPX Instant',
+    shortName: 'Shopee Express Instant',
+    badgeText: 'SPX',
+    brandBg: 'bg-[#EE4D2D]',
+    brandText: 'text-[#EE4D2D]',
+    accentBorder: 'border-[#EE4D2D]',
+    description: 'Pengantaran cepat melalui ekosistem Shopee / SPX Express Instant.',
+    appUrl: 'https://spx.co.id',
+    secondaryUrlLabel: 'Buka SPX Express',
+  },
+  {
+    id: 'grab_instant',
+    name: 'Grab Instant',
+    shortName: 'GrabExpress Instant',
+    badgeText: 'GRAB',
+    brandBg: 'bg-[#00B14F]',
+    brandText: 'text-[#00B14F]',
+    accentBorder: 'border-[#00B14F]',
+    description: 'Pesan kurir motor cepat langsung melalui aplikasi GrabExpress.',
+    appUrl: 'https://www.grab.com/id/express/',
+  },
+  {
+    id: 'gojek_instant',
+    name: 'Gojek Instant',
+    shortName: 'GoSend Instant',
+    badgeText: 'GO',
+    brandBg: 'bg-[#00AA13]',
+    brandText: 'text-[#00AA13]',
+    accentBorder: 'border-[#00AA13]',
+    description: 'Kirim paket frozen food cepat menggunakan layanan GoSend Instant.',
+    appUrl: 'https://www.gojek.com/gosend/',
+  },
+  {
+    id: 'lalamove',
+    name: 'Lalamove',
+    shortName: 'Lalamove Instant',
+    badgeText: 'LLMV',
+    brandBg: 'bg-[#F26722]',
+    brandText: 'text-[#F26722]',
+    accentBorder: 'border-[#F26722]',
+    description: 'Armada fleksibel motor & mobil untuk pesanan rumah hingga grosir.',
+    appUrl: 'https://www.lalamove.com/id-id/',
+  },
+];
+
+export function isInstantCourier(method: ShippingMethod): method is InstantCourierId {
+  return (
+    method === 'spx_instant' ||
+    method === 'grab_instant' ||
+    method === 'gojek_instant' ||
+    method === 'lalamove'
+  );
+}
+
+export function getInstantCourierInfo(method: ShippingMethod): InstantCourierInfo | undefined {
+  return INSTANT_COURIERS.find((c) => c.id === method);
+}
 
 export function formatRupiah(amount: number): string {
   const safe = Number.isFinite(amount) ? Math.max(0, Math.round(amount)) : 0;
@@ -39,6 +120,14 @@ export function getShippingMethodLabel(method: ShippingMethod): string {
       return 'Ambil di Toko (Gratis)';
     case 'local_courier':
       return 'Kurir Lokal Area Terdekat';
+    case 'spx_instant':
+      return 'SPX Instant (Shopee Express)';
+    case 'grab_instant':
+      return 'Grab Instant (GrabExpress)';
+    case 'gojek_instant':
+      return 'Gojek Instant (GoSend)';
+    case 'lalamove':
+      return 'Lalamove Instant';
     case 'instant_confirm':
       return 'Pengiriman Instan / Sameday (Konfirmasi Ongkir)';
   }
@@ -52,13 +141,42 @@ export function calculateShipping(
   if (method === 'pickup') {
     return {fee: 0, pendingConfirm: false};
   }
-  if (method === 'instant_confirm') {
+  if (isInstantCourier(method) || method === 'instant_confirm') {
     return {fee: 0, pendingConfirm: true};
   }
   if (settings.freeShippingThreshold > 0 && subtotal >= settings.freeShippingThreshold) {
     return {fee: 0, pendingConfirm: false};
   }
   return {fee: Math.max(0, settings.localCourierFee), pendingConfirm: false};
+}
+
+export function buildCourierBookingSummary(params: {
+  customer: CustomerCheckoutInfo;
+  items: CartItem[];
+  storeName: string;
+  storeAddress: string;
+}): string {
+  const {customer, items, storeName, storeAddress} = params;
+  const courier = getInstantCourierInfo(customer.shippingMethod);
+  const fullAddress = [
+    customer.address,
+    customer.district ? `Kec. ${customer.district}` : '',
+    customer.city,
+  ]
+    .filter(Boolean)
+    .join(', ');
+  const itemLine = items
+    .map((i) => `${i.name} (${i.quantity} ${i.kind === 'bundle' ? 'paket' : 'pcs'})`)
+    .join(', ');
+
+  return [
+    `Kurir: ${courier ? `${courier.name} (${courier.shortName})` : getShippingMethodLabel(customer.shippingMethod)}`,
+    `Pickup: ${storeName}${storeAddress ? ` - ${storeAddress}` : ''}`,
+    `Tujuan: ${customer.fullName || '-'} (${customer.whatsapp || '-'})`,
+    `Alamat Tujuan: ${fullAddress || '-'}`,
+    `Isi Paket: Frozen food - ${itemLine || '-'}`,
+    `Catatan: ${customer.notes.trim() || 'Mohon jaga suhu tetap dingin / kirim segera.'}`,
+  ].join('\n');
 }
 
 export function buildCheckoutWhatsappMessage(params: {
@@ -81,8 +199,11 @@ export function buildCheckoutWhatsappMessage(params: {
     .filter(Boolean)
     .join(', ');
 
+  const courier = getInstantCourierInfo(customer.shippingMethod);
   const ongkirText = shippingPendingConfirm
-    ? 'Menunggu konfirmasi admin'
+    ? courier
+      ? `Sesuai tarif aplikasi ${courier.name} (dikonfirmasi admin)`
+      : 'Menunggu konfirmasi admin'
     : shippingFee === 0
       ? 'Rp 0 (Gratis)'
       : formatRupiah(shippingFee);
@@ -94,7 +215,7 @@ export function buildCheckoutWhatsappMessage(params: {
     `Nama: ${customer.fullName}`,
     `Nomor WhatsApp: ${customer.whatsapp}`,
     `Alamat: ${fullAddress}`,
-    `Metode: ${getShippingMethodLabel(customer.shippingMethod)}`,
+    `Metode Pengiriman: ${getShippingMethodLabel(customer.shippingMethod)}`,
     '',
     'DETAIL PESANAN:',
     '',
@@ -102,11 +223,15 @@ export function buildCheckoutWhatsappMessage(params: {
     '',
     `Subtotal: ${formatRupiah(subtotal)}`,
     `Ongkir: ${ongkirText}`,
-    `TOTAL: ${formatRupiah(total)}`,
+    shippingPendingConfirm
+      ? `TOTAL (belum termasuk ongkir kurir): ${formatRupiah(total)}`
+      : `TOTAL: ${formatRupiah(total)}`,
     '',
     `Catatan: ${customer.notes.trim() || '-'}`,
     '',
-    'Mohon konfirmasi ketersediaan stok dan total pembayaran.',
+    courier
+      ? `Mohon konfirmasi ketersediaan stok, titik pickup, dan pemesanan kurir ${courier.name}.`
+      : 'Mohon konfirmasi ketersediaan stok dan total pembayaran.',
     '',
     'Terima kasih.',
   ].join('\n');

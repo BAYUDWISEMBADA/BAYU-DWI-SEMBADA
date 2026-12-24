@@ -4,7 +4,9 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  ExternalLink,
   ShoppingBag,
+  Truck,
 } from 'lucide-react';
 import type {
   CartItem,
@@ -14,10 +16,13 @@ import type {
   StoreSettings,
 } from '../types.ts';
 import {
+  INSTANT_COURIERS,
   buildCheckoutWhatsappMessage,
+  buildCourierBookingSummary,
   buildWhatsappUrl,
   calculateShipping,
   formatRupiah,
+  getInstantCourierInfo,
   getShippingMethodLabel,
 } from '../utils/format.ts';
 import {ShopeeIcon, WhatsAppIcon} from './BrandIcons.tsx';
@@ -48,6 +53,9 @@ export function CheckoutPage({
   const [errors, setErrors] = useState<Partial<Record<keyof CustomerCheckoutInfo, string>>>({});
   const [submittedOrder, setSubmittedOrder] = useState<OrderRecord | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copiedCourier, setCopiedCourier] = useState(false);
+
+  const selectedInstantCourier = getInstantCourierInfo(customer.shippingMethod);
 
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -134,8 +142,28 @@ export function CheckoutPage({
     }
   };
 
+  const handleCopyCourierSummary = async (orderOrDraft: {
+    customer: CustomerCheckoutInfo;
+    items: CartItem[];
+  }) => {
+    const summary = buildCourierBookingSummary({
+      customer: orderOrDraft.customer,
+      items: orderOrDraft.items,
+      storeName: settings.storeName,
+      storeAddress: settings.storeAddress,
+    });
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopiedCourier(true);
+      setTimeout(() => setCopiedCourier(false), 2200);
+    } catch {
+      setCopiedCourier(false);
+    }
+  };
+
   if (submittedOrder) {
     const waUrl = buildWhatsappUrl(settings.whatsappNumber, submittedOrder.whatsappMessage);
+    const orderedCourier = getInstantCourierInfo(submittedOrder.customer.shippingMethod);
     return (
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
@@ -154,6 +182,58 @@ export function CheckoutPage({
               </p>
             </div>
           </div>
+
+          {orderedCourier && (
+            <div className="rounded-xl border border-slate-200 bg-[#F4F7FB] p-4 mb-5 space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`${orderedCourier.brandBg} text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg tracking-wide shrink-0`}
+                  >
+                    {orderedCourier.badgeText}
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-[#102B46]">
+                      Kurir Dipilih: {orderedCourier.name} ({orderedCourier.shortName})
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Tarif ongkir mengikuti jarak di aplikasi kurir. Salin detail pickup/tujuan lalu buka aplikasi {orderedCourier.name}.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={orderedCourier.appUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg ${orderedCourier.brandBg} text-white text-xs font-bold hover:opacity-90 transition-opacity`}
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>{orderedCourier.secondaryUrlLabel || `Buka ${orderedCourier.name}`}</span>
+                </a>
+                {orderedCourier.id === 'spx_instant' && (
+                  <a
+                    href={settings.shopeeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EE4D2D] text-white text-xs font-bold hover:bg-[#D73211] transition-colors"
+                  >
+                    <ShopeeIcon className="w-3.5 h-3.5 text-white" />
+                    <span>Buka Shopee Resmi</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleCopyCourierSummary(submittedOrder)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-[#102B46] text-xs font-semibold hover:bg-slate-50 transition-colors"
+                >
+                  {copiedCourier ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedCourier ? 'Detail Disalin' : 'Salin Detail untuk Kurir'}</span>
+                </button>
+              </div>
+            </div>
+          )}
 
           <div className="bg-[#F4F6F8] rounded-xl p-4 mb-5">
             <div className="flex items-center justify-between mb-2">
@@ -340,52 +420,150 @@ export function CheckoutPage({
           </div>
 
           {/* Shipping method */}
-          <div>
-            <p className="block text-xs font-semibold text-[#102B46] mb-2">
-              Metode Pengambilan / Pengiriman
-            </p>
-            <div className="space-y-2">
-              {(['pickup', 'local_courier', 'instant_confirm'] as ShippingMethod[]).map((method) => {
-                const selected = customer.shippingMethod === method;
-                const calc = calculateShipping(subtotal, method, settings);
-                return (
-                  <label
-                    key={method}
-                    className={`flex items-center justify-between gap-3 p-3.5 rounded-lg border cursor-pointer transition-colors ${
-                      selected
-                        ? 'border-[#102B46] bg-[#F4F6F8]'
-                        : 'border-slate-200 hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#102B46]">
+                Metode Pengambilan / Pengiriman
+              </p>
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1B4A78]">
+                <Truck className="w-3.5 h-3.5" />
+                <span>Tersedia 4 kurir instan</span>
+              </span>
+            </div>
+
+            {/* 4 Instant Couriers Grid */}
+            <div>
+              <p className="text-[11px] font-semibold text-slate-500 mb-2">
+                Pengiriman Instan (Terhubung langsung ke tautan aplikasi kurir)
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {INSTANT_COURIERS.map((courier) => {
+                  const selected = customer.shippingMethod === courier.id;
+                  return (
+                    <label
+                      key={courier.id}
+                      className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
+                        selected
+                          ? `${courier.accentBorder} bg-[#F4F7FB] shadow-xs`
+                          : 'border-slate-200 hover:border-slate-300 bg-white'
+                      }`}
+                    >
                       <input
                         type="radio"
                         name="shippingMethod"
-                        value={method}
+                        value={courier.id}
                         checked={selected}
-                        onChange={() => setCustomer((prev) => ({...prev, shippingMethod: method}))}
-                        className="accent-[#102B46]"
+                        onChange={() =>
+                          setCustomer((prev) => ({...prev, shippingMethod: courier.id}))
+                        }
+                        className="mt-1.5 accent-[#102B46]"
                       />
-                      <span className="text-sm font-medium text-[#102B46]">
-                        {getShippingMethodLabel(method)}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`${courier.brandBg} text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded tracking-wide shrink-0`}
+                          >
+                            {courier.badgeText}
+                          </span>
+                          <span className="text-sm font-bold text-[#102B46] truncate">
+                            {courier.name}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                          {courier.shortName} · Tarif sesuai aplikasi
+                        </p>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
+
+              {selectedInstantCourier && (
+                <div className="mt-3 rounded-xl border border-slate-200 bg-[#F4F7FB] p-3.5 space-y-2.5">
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    <strong>{selectedInstantCourier.name}:</strong> {selectedInstantCourier.description}{' '}
+                    Pemesanan dan tarif ongkir mengikuti jarak pada aplikasi kurir (tidak dipotong otomatis di website). Anda bisa langsung membuka aplikasi kurir atau konfirmasi titik pickup bersama admin via WhatsApp.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={selectedInstantCourier.appUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg ${selectedInstantCourier.brandBg} text-white text-xs font-bold hover:opacity-90 transition-opacity`}
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>
+                        {selectedInstantCourier.secondaryUrlLabel || `Buka ${selectedInstantCourier.name}`}
                       </span>
-                    </div>
-                    <span className="text-xs font-semibold text-slate-600 tabular-nums shrink-0">
-                      {calc.pendingConfirm
-                        ? 'Konfirmasi admin'
-                        : calc.fee === 0
-                          ? 'Gratis'
-                          : formatRupiah(calc.fee)}
-                    </span>
-                  </label>
-                );
-              })}
+                    </a>
+                    {selectedInstantCourier.id === 'spx_instant' && (
+                      <a
+                        href={settings.shopeeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EE4D2D] text-white text-xs font-bold hover:bg-[#D73211] transition-colors"
+                      >
+                        <ShopeeIcon className="w-3.5 h-3.5 text-white" />
+                        <span>Shopee Resmi</span>
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleCopyCourierSummary({customer, items})}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#102B46] text-xs font-semibold hover:bg-slate-50 transition-colors"
+                    >
+                      {copiedCourier ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedCourier ? 'Detail Disalin' : 'Salin Detail untuk Kurir'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
-            {settings.freeShippingThreshold > 0 && (
-              <p className="text-[11px] text-slate-500 mt-1.5">
-                Kurir lokal gratis untuk belanja minimal {formatRupiah(settings.freeShippingThreshold)}.
+
+            {/* Other delivery options */}
+            <div>
+              <p className="text-[11px] font-semibold text-slate-500 mb-2">
+                Opsi Lainnya
               </p>
-            )}
+              <div className="space-y-2">
+                {(['local_courier', 'pickup'] as ShippingMethod[]).map((method) => {
+                  const selected = customer.shippingMethod === method;
+                  const calc = calculateShipping(subtotal, method, settings);
+                  return (
+                    <label
+                      key={method}
+                      className={`flex items-center justify-between gap-3 p-3.5 rounded-lg border cursor-pointer transition-colors ${
+                        selected
+                          ? 'border-[#102B46] bg-[#F4F7FB]'
+                          : 'border-slate-200 hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          name="shippingMethod"
+                          value={method}
+                          checked={selected}
+                          onChange={() => setCustomer((prev) => ({...prev, shippingMethod: method}))}
+                          className="accent-[#102B46]"
+                        />
+                        <span className="text-sm font-medium text-[#102B46]">
+                          {getShippingMethodLabel(method)}
+                        </span>
+                      </div>
+                      <span className="text-xs font-semibold text-slate-600 tabular-nums shrink-0">
+                        {calc.fee === 0 ? 'Gratis' : formatRupiah(calc.fee)}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+              {settings.freeShippingThreshold > 0 && (
+                <p className="text-[11px] text-slate-500 mt-1.5">
+                  Kurir lokal gratis untuk belanja minimal {formatRupiah(settings.freeShippingThreshold)}.
+                </p>
+              )}
+            </div>
           </div>
 
           <div>
@@ -441,19 +619,21 @@ export function CheckoutPage({
                 {formatRupiah(subtotal)}
               </span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between gap-2 text-slate-600">
               <span>Ongkos Kirim</span>
-              <span className="tabular-nums font-medium text-[#102B46]">
+              <span className="tabular-nums font-medium text-[#102B46] text-right">
                 {shipping.pendingConfirm
-                  ? 'Konfirmasi admin'
+                  ? selectedInstantCourier
+                    ? `Tarif aplikasi ${selectedInstantCourier.name}`
+                    : 'Konfirmasi admin'
                   : shipping.fee === 0
                     ? 'Rp 0 (Gratis)'
                     : formatRupiah(shipping.fee)}
               </span>
             </div>
-            <div className="flex justify-between items-baseline pt-3 border-t border-slate-200">
+            <div className="flex justify-between items-baseline pt-3 border-t border-slate-200 gap-2">
               <span className="font-display font-bold text-base text-[#102B46]">
-                Total Pembayaran
+                {selectedInstantCourier ? 'Total Produk' : 'Total Pembayaran'}
               </span>
               <span className="font-display font-extrabold text-xl text-[#E53935] tabular-nums">
                 {formatRupiah(total)}

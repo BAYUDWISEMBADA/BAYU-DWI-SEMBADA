@@ -8,7 +8,7 @@ import {
   Share2,
 } from 'lucide-react';
 import type {StoreSettings} from '../types.ts';
-import {buildWhatsappUrl} from '../utils/format.ts';
+import {INSTANT_COURIERS, buildWhatsappUrl} from '../utils/format.ts';
 import {ShopeeIcon, WhatsAppIcon} from './BrandIcons.tsx';
 
 interface InfoPageProps {
@@ -180,6 +180,45 @@ export function OrderGuidePage({settings, onShopNow}: InfoPageProps) {
             <p className="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
           </div>
         ))}
+      </div>
+
+      {/* Instant Courier Direct Links */}
+      <div className="space-y-4">
+        <div>
+          <h2 className="font-display font-bold text-xl text-[#102B46]">
+            Pilihan Pengiriman Instan
+          </h2>
+          <p className="text-sm text-slate-600 mt-1">
+            Terhubung langsung ke tautan aplikasi kurir resmi untuk menjaga produk frozen food tetap segar sampai tujuan. Tarif ongkir mengikuti aplikasi kurir atau konfirmasi admin via WhatsApp.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {INSTANT_COURIERS.map((courier) => (
+            <a
+              key={courier.id}
+              href={courier.appUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white rounded-xl border border-slate-200 p-4 hover:border-[#F59E0B]/80 hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span
+                    className={`${courier.brandBg} text-white text-[10px] font-extrabold px-2 py-1 rounded tracking-wide`}
+                  >
+                    {courier.badgeText}
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#102B46]" />
+                </div>
+                <p className="font-display font-bold text-sm text-[#102B46]">{courier.name}</p>
+                <p className="text-xs text-slate-500 mt-0.5 leading-snug">{courier.shortName}</p>
+              </div>
+              <span className={`text-xs font-bold ${courier.brandText} group-hover:underline`}>
+                Buka Layanan
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

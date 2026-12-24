@@ -63,7 +63,17 @@ export interface CartItem {
   maxStock: number;
 }
 
-export type ShippingMethod = 'pickup' | 'local_courier' | 'instant_confirm';
+export type InstantCourierId =
+  | 'spx_instant'
+  | 'grab_instant'
+  | 'gojek_instant'
+  | 'lalamove';
+
+export type ShippingMethod =
+  | 'pickup'
+  | 'local_courier'
+  | InstantCourierId
+  | 'instant_confirm';
 
 export type OrderStatus =
   | 'Menunggu Konfirmasi WA'

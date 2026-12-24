@@ -135,7 +135,10 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
         <div className="md:col-span-3">
           <h3 className="font-display font-bold text-sm text-white mb-3">Kontak Toko</h3>
           <p className="text-xs text-slate-300 mb-1">WhatsApp: {settings.whatsappNumber}</p>
-          <p className="text-xs text-slate-400 mb-4">{settings.operatingHours}</p>
+          <p className="text-xs text-slate-400 mb-2">{settings.operatingHours}</p>
+          <p className="text-[11px] text-[#FDE68A]/90 mb-4 leading-relaxed">
+            Kurir Instan: SPX Instant · Grab Instant · Gojek Instant · Lalamove
+          </p>
           <button
             type="button"
             onClick={() => onNavigate('admin')}
