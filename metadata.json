@@ -1,0 +1,6 @@
+{
+  "name": "RH FROZEN FOOD",
+  "description": "Toko online makanan beku berkualitas dengan 50+ produk pilihan: nugget, sosis, kentang frozen, donat frozen, dan slice daging. Pesan praktis via WhatsApp atau Shopee.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,489 @@
+import {useState} from 'react';
+import {
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  Copy,
+  ShoppingBag,
+} from 'lucide-react';
+import type {
+  CartItem,
+  CustomerCheckoutInfo,
+  OrderRecord,
+  ShippingMethod,
+  StoreSettings,
+} from '../types.ts';
+import {
+  buildCheckoutWhatsappMessage,
+  buildWhatsappUrl,
+  calculateShipping,
+  formatRupiah,
+  getShippingMethodLabel,
+} from '../utils/format.ts';
+import {ShopeeIcon, WhatsAppIcon} from './BrandIcons.tsx';
+import {ProductImage} from './ProductImage.tsx';
+
+interface CheckoutPageProps {
+  items: CartItem[];
+  settings: StoreSettings;
+  onBackToCatalog: () => void;
+  onSubmitOrder: (order: OrderRecord) => void;
+}
+
+export function CheckoutPage({
+  items,
+  settings,
+  onBackToCatalog,
+  onSubmitOrder,
+}: CheckoutPageProps) {
+  const [customer, setCustomer] = useState<CustomerCheckoutInfo>({
+    fullName: '',
+    whatsapp: '',
+    address: '',
+    district: '',
+    city: '',
+    notes: '',
+    shippingMethod: 'local_courier',
+  });
+  const [errors, setErrors] = useState<Partial<Record<keyof CustomerCheckoutInfo, string>>>({});
+  const [submittedOrder, setSubmittedOrder] = useState<OrderRecord | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+  const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
+  const shipping = calculateShipping(subtotal, customer.shippingMethod, settings);
+  const total = subtotal + shipping.fee;
+
+  const validate = (): boolean => {
+    const next: Partial<Record<keyof CustomerCheckoutInfo, string>> = {};
+    if (!customer.fullName.trim() || customer.fullName.trim().length < 2) {
+      next.fullName = 'Nama lengkap wajib diisi.';
+    }
+    const phoneDigits = customer.whatsapp.replace(/\D/g, '');
+    if (phoneDigits.length < 9) {
+      next.whatsapp = 'Masukkan nomor WhatsApp yang valid (minimal 9 digit).';
+    }
+    if (!customer.address.trim() || customer.address.trim().length < 5) {
+      next.address = 'Alamat lengkap wajib diisi.';
+    }
+    if (!customer.district.trim()) {
+      next.district = 'Kecamatan wajib diisi.';
+    }
+    if (!customer.city.trim()) {
+      next.city = 'Kota atau kabupaten wajib diisi.';
+    }
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const handleCheckoutSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (items.length === 0) return;
+    if (!validate()) return;
+
+    const codeSuffix = String(Date.now()).slice(-5);
+    const orderCode = `RH-${codeSuffix}`;
+
+    const message = buildCheckoutWhatsappMessage({
+      orderCode,
+      customer,
+      items,
+      subtotal,
+      shippingFee: shipping.fee,
+      shippingPendingConfirm: shipping.pendingConfirm,
+      total,
+      storeName: settings.storeName,
+    });
+
+    const newOrder: OrderRecord = {
+      id: `ord-${Date.now()}`,
+      orderCode,
+      createdAt: new Date().toISOString(),
+      customer: {...customer},
+      items: items.map((item) => ({...item})),
+      subtotal,
+      shippingFee: shipping.fee,
+      shippingPendingConfirm: shipping.pendingConfirm,
+      total,
+      status: 'Menunggu Konfirmasi WA',
+      whatsappMessage: message,
+    };
+
+    onSubmitOrder(newOrder);
+    setSubmittedOrder(newOrder);
+
+    // Open WhatsApp link safely using an anchor click (works better than window.open in iframes)
+    const waUrl = buildWhatsappUrl(settings.whatsappNumber, message);
+    const a = document.createElement('a');
+    a.href = waUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  const handleCopyMessage = async () => {
+    if (!submittedOrder) return;
+    try {
+      await navigator.clipboard.writeText(submittedOrder.whatsappMessage);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  if (submittedOrder) {
+    const waUrl = buildWhatsappUrl(settings.whatsappNumber, submittedOrder.whatsappMessage);
+    return (
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div className="flex items-start gap-3 mb-5">
+            <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-semibold text-emerald-700 mb-0.5">
+                Draft Pesanan Disiapkan · {submittedOrder.orderCode}
+              </p>
+              <h1 className="font-display font-bold text-2xl text-[#102B46]">
+                Silakan Lanjutkan Konfirmasi di WhatsApp
+              </h1>
+              <p className="text-sm text-slate-600 mt-1">
+                Pesanan Anda <strong>belum dibayar otomatis</strong> dan baru dianggap terkonfirmasi setelah admin{' '}
+                {settings.storeName} mengonfirmasi ketersediaan stok serta total pembayaran.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-[#F4F6F8] rounded-xl p-4 mb-5">
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-xs font-semibold text-[#102B46]">Isi Pesan WhatsApp Otomatis</p>
+              <button
+                type="button"
+                onClick={handleCopyMessage}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#102B46] hover:text-[#E53935]"
+              >
+                {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copied ? 'Tersalin' : 'Salin Pesan'}</span>
+              </button>
+            </div>
+            <pre className="text-xs text-slate-700 whitespace-pre-wrap font-sans leading-relaxed max-h-64 overflow-y-auto">
+              {submittedOrder.whatsappMessage}
+            </pre>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#102B46] hover:bg-[#1B3D60] text-white text-sm font-bold transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+              <span>Buka WhatsApp ({settings.whatsappNumber})</span>
+            </a>
+            <a
+              href={settings.shopeeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#EE4D2D] hover:bg-[#D73211] text-white text-sm font-bold transition-colors"
+            >
+              <ShopeeIcon className="w-4 h-4 text-white" />
+              <span>Belanja di Shopee</span>
+            </a>
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-slate-500">
+              Catatan: Draft pesanan ini juga tersimpan pada riwayat lokal browser untuk tampilan dashboard admin demo.
+            </p>
+            <button
+              type="button"
+              onClick={onBackToCatalog}
+              className="text-sm font-semibold text-[#102B46] hover:underline"
+            >
+              Kembali Belanja
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <section className="max-w-xl mx-auto px-4 py-16 text-center">
+        <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#102B46]/50 mx-auto mb-4">
+          <ShoppingBag className="w-8 h-8" />
+        </div>
+        <h1 className="font-display font-bold text-2xl text-[#102B46] mb-2">
+          Belum ada produk di keranjang
+        </h1>
+        <p className="text-sm text-slate-600 mb-6">
+          Pilih produk frozen food terlebih dahulu sebelum mengisi formulir checkout WhatsApp.
+        </p>
+        <button
+          type="button"
+          onClick={onBackToCatalog}
+          className="px-6 py-3 rounded-lg bg-[#102B46] text-white text-sm font-bold hover:bg-[#1B3D60]"
+        >
+          Mulai Belanja Sekarang
+        </button>
+      </section>
+    );
+  }
+
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+      <button
+        type="button"
+        onClick={onBackToCatalog}
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#102B46] mb-6"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span>Kembali ke Katalog</span>
+      </button>
+
+      <div className="mb-8">
+        <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#102B46]">
+          Checkout & Pemesanan WhatsApp
+        </h1>
+        <p className="text-sm text-slate-600 mt-1">
+          Lengkapi data penerima di bawah ini. Pesanan akan dikirim ke WhatsApp admin untuk konfirmasi stok dan pembayaran.
+        </p>
+      </div>
+
+      <form onSubmit={handleCheckoutSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Form column */}
+        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 sm:p-7 space-y-5">
+          <h2 className="font-display font-bold text-lg text-[#102B46] border-b border-slate-100 pb-3">
+            Data Pemesan & Pengiriman
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="chk-name" className="block text-xs font-semibold text-[#102B46] mb-1.5">
+                Nama Lengkap <span className="text-[#E53935]">*</span>
+              </label>
+              <input
+                id="chk-name"
+                type="text"
+                value={customer.fullName}
+                onChange={(e) => setCustomer((prev) => ({...prev, fullName: e.target.value}))}
+                placeholder="Contoh: Rina Wijaya"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+              />
+              {errors.fullName && <p className="text-xs text-[#E53935] mt-1">{errors.fullName}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="chk-wa" className="block text-xs font-semibold text-[#102B46] mb-1.5">
+                Nomor WhatsApp <span className="text-[#E53935]">*</span>
+              </label>
+              <input
+                id="chk-wa"
+                type="tel"
+                value={customer.whatsapp}
+                onChange={(e) => setCustomer((prev) => ({...prev, whatsapp: e.target.value}))}
+                placeholder="Contoh: 081234567890"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+              />
+              {errors.whatsapp && <p className="text-xs text-[#E53935] mt-1">{errors.whatsapp}</p>}
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="chk-address" className="block text-xs font-semibold text-[#102B46] mb-1.5">
+              Alamat Lengkap <span className="text-[#E53935]">*</span>
+            </label>
+            <textarea
+              id="chk-address"
+              rows={3}
+              value={customer.address}
+              onChange={(e) => setCustomer((prev) => ({...prev, address: e.target.value}))}
+              placeholder="Nama jalan, nomor rumah, RT/RW, patokan lokasi"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none resize-none"
+            />
+            {errors.address && <p className="text-xs text-[#E53935] mt-1">{errors.address}</p>}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="chk-district" className="block text-xs font-semibold text-[#102B46] mb-1.5">
+                Kecamatan <span className="text-[#E53935]">*</span>
+              </label>
+              <input
+                id="chk-district"
+                type="text"
+                value={customer.district}
+                onChange={(e) => setCustomer((prev) => ({...prev, district: e.target.value}))}
+                placeholder="Nama kecamatan"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+              />
+              {errors.district && <p className="text-xs text-[#E53935] mt-1">{errors.district}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="chk-city" className="block text-xs font-semibold text-[#102B46] mb-1.5">
+                Kota / Kabupaten <span className="text-[#E53935]">*</span>
+              </label>
+              <input
+                id="chk-city"
+                type="text"
+                value={customer.city}
+                onChange={(e) => setCustomer((prev) => ({...prev, city: e.target.value}))}
+                placeholder="Nama kota / kabupaten"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+              />
+              {errors.city && <p className="text-xs text-[#E53935] mt-1">{errors.city}</p>}
+            </div>
+          </div>
+
+          {/* Shipping method */}
+          <div>
+            <p className="block text-xs font-semibold text-[#102B46] mb-2">
+              Metode Pengambilan / Pengiriman
+            </p>
+            <div className="space-y-2">
+              {(['pickup', 'local_courier', 'instant_confirm'] as ShippingMethod[]).map((method) => {
+                const selected = customer.shippingMethod === method;
+                const calc = calculateShipping(subtotal, method, settings);
+                return (
+                  <label
+                    key={method}
+                    className={`flex items-center justify-between gap-3 p-3.5 rounded-lg border cursor-pointer transition-colors ${
+                      selected
+                        ? 'border-[#102B46] bg-[#F4F6F8]'
+                        : 'border-slate-200 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="radio"
+                        name="shippingMethod"
+                        value={method}
+                        checked={selected}
+                        onChange={() => setCustomer((prev) => ({...prev, shippingMethod: method}))}
+                        className="accent-[#102B46]"
+                      />
+                      <span className="text-sm font-medium text-[#102B46]">
+                        {getShippingMethodLabel(method)}
+                      </span>
+                    </div>
+                    <span className="text-xs font-semibold text-slate-600 tabular-nums shrink-0">
+                      {calc.pendingConfirm
+                        ? 'Konfirmasi admin'
+                        : calc.fee === 0
+                          ? 'Gratis'
+                          : formatRupiah(calc.fee)}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            {settings.freeShippingThreshold > 0 && (
+              <p className="text-[11px] text-slate-500 mt-1.5">
+                Kurir lokal gratis untuk belanja minimal {formatRupiah(settings.freeShippingThreshold)}.
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="chk-notes" className="block text-xs font-semibold text-[#102B46] mb-1.5">
+              Catatan Pesanan (Opsional)
+            </label>
+            <textarea
+              id="chk-notes"
+              rows={2}
+              value={customer.notes}
+              onChange={(e) => setCustomer((prev) => ({...prev, notes: e.target.value}))}
+              placeholder="Contoh: Kirim sore setelah jam 17.00, minta tambahan ice gel bila ada"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none resize-none"
+            />
+          </div>
+        </div>
+
+        {/* Summary column */}
+        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 lg:sticky lg:top-24 space-y-5">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 className="font-display font-bold text-lg text-[#102B46]">
+              Ringkasan Pesanan
+            </h2>
+            <span className="text-xs text-slate-500 tabular-nums">{totalQty} item</span>
+          </div>
+
+          <ul className="divide-y divide-slate-100 max-h-72 overflow-y-auto pr-1">
+            {items.map((item) => (
+              <li key={item.id} className="py-3 flex gap-3 items-center">
+                <ProductImage
+                  src={item.imageUrl}
+                  alt={item.name}
+                  cropStyle={item.cropStyle}
+                  className="w-12 h-12 rounded-md shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-[#102B46] truncate">{item.name}</p>
+                  <p className="text-xs text-slate-500 tabular-nums">
+                    {item.quantity} × {formatRupiah(item.unitPrice)}
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-[#102B46] tabular-nums shrink-0">
+                  {formatRupiah(item.unitPrice * item.quantity)}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="space-y-2 pt-3 border-t border-slate-200 text-sm">
+            <div className="flex justify-between text-slate-600">
+              <span>Subtotal</span>
+              <span className="tabular-nums font-medium text-[#102B46]">
+                {formatRupiah(subtotal)}
+              </span>
+            </div>
+            <div className="flex justify-between text-slate-600">
+              <span>Ongkos Kirim</span>
+              <span className="tabular-nums font-medium text-[#102B46]">
+                {shipping.pendingConfirm
+                  ? 'Konfirmasi admin'
+                  : shipping.fee === 0
+                    ? 'Rp 0 (Gratis)'
+                    : formatRupiah(shipping.fee)}
+              </span>
+            </div>
+            <div className="flex justify-between items-baseline pt-3 border-t border-slate-200">
+              <span className="font-display font-bold text-base text-[#102B46]">
+                Total Pembayaran
+              </span>
+              <span className="font-display font-extrabold text-xl text-[#E53935] tabular-nums">
+                {formatRupiah(total)}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#102B46] hover:bg-[#1B3D60] text-white text-sm font-bold tracking-wide transition-colors"
+          >
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+            <span>CHECKOUT VIA WHATSAPP</span>
+          </button>
+
+          <a
+            href={settings.shopeeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#EE4D2D] hover:bg-[#D73211] text-white text-sm font-bold transition-colors"
+          >
+            <ShopeeIcon className="w-4 h-4 text-white" />
+            <span>BELANJA DI SHOPEE</span>
+          </a>
+
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            Pembayaran tidak diproses otomatis di website ini. Pesanan baru dianggap terkonfirmasi setelah admin memberikan konfirmasi stok dan total akhir melalui WhatsApp {settings.whatsappNumber}.
+          </p>
+        </div>
+      </form>
+    </section>
+  );
+}

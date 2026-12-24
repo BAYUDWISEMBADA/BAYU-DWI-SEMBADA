@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #102b46;
+  --color-navy-deep: #08182a;
+  --color-navy-soft: #1b4a78;
+  --color-brand-red: #e53935;
+  --color-brand-red-dark: #c62828;
+  --color-brand-amber: #f59e0b;
+  --color-brand-amber-dark: #d97706;
+  --color-surface: #f4f7fb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f4f7fb;
+    color: #102b46;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Vibrant multi-layered storefront backgrounds */
+.store-canvas-bg {
+  background-color: #f4f7fb;
+  background-image:
+    radial-gradient(circle at 8% 18%, rgba(245, 158, 11, 0.08), transparent 34%),
+    radial-gradient(circle at 92% 40%, rgba(27, 74, 120, 0.08), transparent 36%),
+    radial-gradient(circle at 14% 78%, rgba(229, 57, 53, 0.06), transparent 32%);
+}
+
+.hero-vibrant-bg {
+  background-color: #0b223b;
+  background-image:
+    radial-gradient(ellipse 68% 62% at 14% 26%, rgba(245, 158, 11, 0.28), transparent 60%),
+    radial-gradient(ellipse 56% 58% at 48% 82%, rgba(229, 57, 53, 0.24), transparent 62%),
+    radial-gradient(ellipse 60% 70% at 88% 18%, rgba(30, 96, 165, 0.48), transparent 62%),
+    linear-gradient(125deg, #091d34 0%, #12365e 46%, #193b63 72%, #1d2240 100%);
+  background-size: 130% 130%;
+  animation: heroGradientShift 14s ease-in-out infinite;
+}
+
+.promo-vibrant-bg {
+  background-color: #0f2947;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(245, 158, 11, 0.3), transparent 50%),
+    radial-gradient(circle at 84% 76%, rgba(229, 57, 53, 0.32), transparent 55%),
+    linear-gradient(125deg, #0b223b 0%, #15406f 52%, #242142 100%);
+}
+
+.brand-accent-bar {
+  background-image: linear-gradient(90deg, #e53935 0%, #f59e0b 50%, #1e60a5 100%);
+}
+
+.announcement-vibrant-bg {
+  background-image: linear-gradient(90deg, #0c233d 0%, #193f6e 48%, #9b2226 100%);
+}
+
+/* Smooth fade-in for drawer/modals */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Alive hero background gradient drift */
+@keyframes heroGradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Alive main logo gentle floating & breathing scale */
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.028);
+  }
+}
+
+/* Breathing warm golden-red halo behind logo */
+@keyframes logoGlowPulse {
+  0%, 100% {
+    opacity: 0.58;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+}
+
+/* Slow orbital light ring around hero logo */
+@keyframes logoOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Periodic soft glossy light sweep across logo */
+@keyframes logoSheenSweep {
+  0%, 62% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.42;
+  }
+  88% {
+    transform: translateX(170%) skewX(-22deg);
+    opacity: 0.08;
+  }
+  100% {
+    transform: translateX(170%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+/* Subtle living drift for background logo watermark shadow */
+@keyframes watermarkDrift {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(-3deg);
+    opacity: 0.13;
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 14px)) scale(1.045) rotate(1deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes headerLogoBreath {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.22), 0 4px 10px -2px rgba(16, 43, 70, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.48), 0 6px 14px -2px rgba(229, 57, 53, 0.28);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-logo-float {
+  animation: logoFloat 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-logo-glow {
+  animation: logoGlowPulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-logo-orbit {
+  animation: logoOrbit 12s linear infinite;
+  will-change: transform;
+}
+
+.animate-watermark-drift {
+  animation: watermarkDrift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-header-logo {
+  animation: headerLogoBreath 4s ease-in-out infinite;
+}
+
+.logo-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  animation: logoSheenSweep 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-enter,
+  .hero-vibrant-bg,
+  .animate-logo-float,
+  .animate-logo-glow,
+  .animate-logo-orbit,
+  .animate-watermark-drift,
+  .animate-header-logo,
+  .logo-sheen::after {
+    animation: none;
+  }
+  .logo-sheen::after {
+    opacity: 0;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle custom scrollbar for horizontal filter bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
