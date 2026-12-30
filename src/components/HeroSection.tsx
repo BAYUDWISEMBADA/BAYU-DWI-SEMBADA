@@ -16,12 +16,12 @@ interface HeroSectionProps {
 }
 
 const HERO_BRAND_IDS = [
-  {id: 'nug-05', fallbackLabel: 'Kanzler', fallbackSub: 'Crispy Nugget', fallbackImg: ASSET_IMAGES.nuggetKanzler, categorySlug: 'nugget'},
-  {id: 'nug-01', fallbackLabel: 'Champ', fallbackSub: 'Chicken Nugget', fallbackImg: ASSET_IMAGES.nuggetChamp, categorySlug: 'nugget'},
-  {id: 'nug-02', fallbackLabel: 'Fiesta', fallbackSub: 'Chicken Nugget', fallbackImg: ASSET_IMAGES.nuggetFiesta, categorySlug: 'nugget'},
-  {id: 'nug-03', fallbackLabel: 'So Good', fallbackSub: 'Chicken Nugget', fallbackImg: ASSET_IMAGES.nuggetSoGood, categorySlug: 'nugget'},
-  {id: 'nug-04', fallbackLabel: 'Belfoods', fallbackSub: 'Chicken Nugget', fallbackImg: ASSET_IMAGES.nuggetBelfoods, categorySlug: 'nugget'},
-  {id: 'sos-06', fallbackLabel: 'Kimbo', fallbackSub: 'Sosis Sapi', fallbackImg: ASSET_IMAGES.sosisKimbo, categorySlug: 'sosis'},
+  {id: 'sos-01', fallbackLabel: 'Kanzler', fallbackSub: 'Sosis Kanzler Original', fallbackImg: ASSET_IMAGES.sosisKanzler, categorySlug: 'sosis'},
+  {id: 'nug-05', fallbackLabel: 'Kanzler', fallbackSub: 'Nugget Ayam Kanzler', fallbackImg: ASSET_IMAGES.nuggetKanzler, categorySlug: 'nugget'},
+  {id: 'sos-03', fallbackLabel: 'Kanzler', fallbackSub: 'Sosis Kanzler Cocktail', fallbackImg: ASSET_IMAGES.sosisKanzlerCocktail, categorySlug: 'sosis'},
+  {id: 'sos-04', fallbackLabel: 'Champ', fallbackSub: 'Sosis Champ Ayam', fallbackImg: ASSET_IMAGES.sosisChamp, categorySlug: 'sosis'},
+  {id: 'nug-04', fallbackLabel: 'Belfoods', fallbackSub: 'Nugget Ayam Belfoods', fallbackImg: ASSET_IMAGES.nuggetBelfoods, categorySlug: 'nugget'},
+  {id: 'nug-03', fallbackLabel: 'So Good', fallbackSub: 'Nugget Ayam So Good', fallbackImg: ASSET_IMAGES.nuggetSoGood, categorySlug: 'nugget'},
 ] as const;
 
 export function HeroSection({
@@ -185,6 +185,7 @@ export function HeroSection({
                   <ProductImage
                     src={item.imageUrl}
                     alt={`${item.sub} - ${item.label}`}
+                    cropStyle={item.product?.cropStyle}
                     loading="eager"
                     className="w-full h-full bg-white"
                     imgClassName="group-hover:scale-105"
@@ -218,7 +219,7 @@ export function HeroSection({
             <p className="font-display font-bold text-xl text-white tabular-nums">
               {categories.length} Kategori
             </p>
-            <p className="text-xs text-sky-100/85 mt-0.5">Nugget, Sosis, Kentang, Donat, Daging</p>
+            <p className="text-xs text-sky-100/85 mt-0.5">Nugget, Sosis, Bakso, Camilan, Daging, Saus & lainnya</p>
           </div>
           <div>
             <p className="font-display font-bold text-xl text-[#4ADE80]">Pesan Praktis</p>

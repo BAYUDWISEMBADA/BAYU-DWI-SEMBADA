@@ -321,15 +321,37 @@ export function AdminDashboard({
   };
 
   const handleExportCsv = () => {
-    const header = ['SKU', 'Nama Produk', 'Berat', 'Harga Normal', 'Harga Promo', 'Stok'];
+    const header = [
+      'SKU',
+      'Nama Produk',
+      'Berat',
+      'Harga Normal',
+      'Harga Promo',
+      'Stok',
+      'Kategori',
+      'Merek',
+      'Deskripsi',
+      'URL Gambar',
+    ];
     const escapeCell = (val: string | number) => {
       const s = String(val);
-      return s.includes(',') || s.includes('"') || s.includes('\n')
+      return s.includes(',') || s.includes(';') || s.includes('"') || s.includes('\n')
         ? `"${s.replace(/"/g, '""')}"`
         : s;
     };
     const rows = products.map((p) =>
-      [p.sku, p.name, p.weight, p.price, p.promoPrice ?? '', p.stock]
+      [
+        p.sku,
+        p.name,
+        p.weight,
+        p.price,
+        p.promoPrice ?? '',
+        p.stock,
+        p.categorySlug,
+        p.brand,
+        p.description,
+        p.imageUrl,
+      ]
         .map(escapeCell)
         .join(',')
     );
@@ -338,12 +360,14 @@ export function AdminDashboard({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'harga-produk-rh-frozen-food.csv';
+    a.download = 'katalog-produk-rh-frozen-food.csv';
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    setBulkMsg('File CSV daftar harga berhasil diunduh. Sesuaikan kolom Harga Normal / Harga Promo / Stok lalu impor kembali.');
+    setBulkMsg(
+      'File CSV katalog berhasil diunduh. Anda bisa ubah harga/stok atau tambah baris produk baru di bawahnya, lalu klik Impor CSV Produk.'
+    );
   };
 
   const handleImportCsv = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -351,7 +375,7 @@ export function AdminDashboard({
     e.target.value = '';
     if (!file) return;
     try {
-      const text = await file.text();
+      const text = (await file.text()).replace(/^\uFEFF/, '');
       const lines = text
         .split(/\r?\n/)
         .map((l) => l.trim())
@@ -360,6 +384,11 @@ export function AdminDashboard({
         setBulkMsg('File CSV kosong atau tidak memiliki baris data.');
         return;
       }
+
+      const headerSample = lines[0];
+      const semicolonCount = (headerSample.match(/;/g) || []).length;
+      const commaCount = (headerSample.match(/,/g) || []).length;
+      const delimiter = semicolonCount > commaCount ? ';' : ',';
 
       const parseLine = (line: string): string[] => {
         const result: string[] = [];
@@ -372,7 +401,7 @@ export function AdminDashboard({
             i += 1;
           } else if (ch === '"') {
             inQuotes = !inQuotes;
-          } else if (ch === ',' && !inQuotes) {
+          } else if (ch === delimiter && !inQuotes) {
             result.push(cur.trim());
             cur = '';
           } else {
@@ -383,54 +412,193 @@ export function AdminDashboard({
         return result;
       };
 
-      const updatesBySku = new Map<string, {price?: number; promoPrice?: number | null; stock?: number}>();
-      const updatesByName = new Map<string, {price?: number; promoPrice?: number | null; stock?: number}>();
+      const isSafeImageUrl = (raw: string): boolean => {
+        if (!raw) return false;
+        if (raw.startsWith('/') && !raw.startsWith('//')) return true;
+        try {
+          const parsed = new URL(raw);
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        } catch {
+          return false;
+        }
+      };
+
+      const resolveCategorySlug = (rawCat: string, prodName: string): string => {
+        const cleaned = rawCat.trim().toLowerCase();
+        if (cleaned) {
+          const exact = categories.find(
+            (c) => c.slug.toLowerCase() === cleaned || c.name.toLowerCase() === cleaned
+          );
+          if (exact) return exact.slug;
+        }
+        const hay = `${cleaned} ${prodName.toLowerCase()}`;
+        if (hay.includes('nugget') || hay.includes('naget') || hay.includes('karage') || hay.includes('katsu')) {
+          return categories.some((c) => c.slug === 'nugget') ? 'nugget' : categories[0]?.slug || 'nugget';
+        }
+        if (hay.includes('sosis') && !hay.includes('sosis solo')) {
+          return categories.some((c) => c.slug === 'sosis') ? 'sosis' : categories[0]?.slug || 'sosis';
+        }
+        if (hay.includes('kentang') || hay.includes('fries') || hay.includes('shoestring') || hay.includes('crinkle')) {
+          return categories.some((c) => c.slug === 'kentang') ? 'kentang' : categories[0]?.slug || 'kentang';
+        }
+        if (hay.includes('donat') || hay.includes('donut') || hay.includes('bomboloni')) {
+          return categories.some((c) => c.slug === 'donat') ? 'donat' : categories[0]?.slug || 'donat';
+        }
+        if (hay.includes('daging') || hay.includes('slice') || hay.includes('beef') || hay.includes('wagyu') || hay.includes('shortplate')) {
+          return categories.some((c) => c.slug === 'slice-daging') ? 'slice-daging' : categories[0]?.slug || 'slice-daging';
+        }
+        if (
+          hay.includes('bakso') ||
+          hay.includes('seafood') ||
+          hay.includes('chikuwa') ||
+          hay.includes('dumpling') ||
+          hay.includes('otak') ||
+          hay.includes('steamboat') ||
+          hay.includes('kaki naga')
+        ) {
+          return categories.some((c) => c.slug === 'bakso') ? 'bakso' : categories[0]?.slug || 'bakso';
+        }
+        if (hay.includes('saus') || hay.includes('saos') || hay.includes('sambal') || hay.includes('roti burger') || hay.includes('bun')) {
+          return categories.some((c) => c.slug === 'pelengkap') ? 'pelengkap' : categories[0]?.slug || 'pelengkap';
+        }
+        if (categories.some((c) => c.slug === 'camilan')) return 'camilan';
+        return categories[0]?.slug || 'nugget';
+      };
+
+      const getFallbackImageForCategory = (slug: string): string => {
+        if (slug === 'sosis') return ASSET_IMAGES.sosis;
+        if (slug === 'kentang') return ASSET_IMAGES.kentang;
+        if (slug === 'donat') return ASSET_IMAGES.donat;
+        if (slug === 'slice-daging') return ASSET_IMAGES.daging;
+        if (slug === 'bakso') return ASSET_IMAGES.shopeeSumberSeleraBaksoKeju;
+        if (slug === 'pelengkap') return ASSET_IMAGES.shopeeBernardiRotiBurger;
+        if (slug === 'camilan') return ASSET_IMAGES.shopeeUdangKeju;
+        return ASSET_IMAGES.nugget;
+      };
+
+      const headers = parseLine(lines[0]).map((h) => h.toLowerCase());
+      const findCol = (aliases: string[], fallbackIndex: number): number => {
+        const idx = headers.findIndex((h) => aliases.some((a) => h.includes(a)));
+        return idx >= 0 ? idx : fallbackIndex;
+      };
+
+      const colSku = findCol(['sku', 'kode'], 0);
+      const colName = findCol(['nama produk', 'nama', 'product'], 1);
+      const colWeight = findCol(['berat', 'varian', 'ukuran', 'weight'], 2);
+      const colPromo = findCol(['harga promo', 'promo', 'diskon'], 4);
+      const colPrice = (() => {
+        const exact = headers.findIndex((h) => h.includes('harga normal'));
+        if (exact >= 0) return exact;
+        const general = headers.findIndex(
+          (h, i) => i !== colPromo && (h.includes('harga') || h.includes('price'))
+        );
+        return general >= 0 ? general : 3;
+      })();
+      const colStock = findCol(['stok', 'stock'], 5);
+      const colCategory = findCol(['kategori', 'category'], 6);
+      const colBrand = findCol(['merek', 'brand'], 7);
+      const colDesc = findCol(['deskripsi', 'description'], 8);
+      const colImg = findCol(['url gambar', 'gambar', 'foto', 'image'], 9);
+
+      const nextProducts = [...products];
+      const skuIndex = new Map<string, number>();
+      const nameIndex = new Map<string, number>();
+      nextProducts.forEach((p, idx) => {
+        if (p.sku) skuIndex.set(p.sku.toUpperCase(), idx);
+        if (p.name) nameIndex.set(p.name.toLowerCase(), idx);
+      });
+
+      const created: Product[] = [];
+      let updatedCount = 0;
+      const today = new Date().toISOString().slice(0, 10);
 
       for (let i = 1; i < lines.length; i += 1) {
         const cols = parseLine(lines[i]);
-        const sku = (cols[0] || '').toUpperCase();
-        const name = (cols[1] || '').toLowerCase();
-        const rawPrice = cols[3] !== undefined ? cols[3].replace(/\D/g, '') : '';
-        const rawPromo = cols[4] !== undefined ? cols[4].replace(/\D/g, '') : '';
-        const rawStock = cols[5] !== undefined ? cols[5].replace(/\D/g, '') : '';
+        const rawSku = (cols[colSku] || '').trim().toUpperCase();
+        const rawName = (cols[colName] || '').trim();
+        const rawWeight = (cols[colWeight] || '').trim();
+        const rawPriceStr = cols[colPrice] !== undefined ? cols[colPrice].replace(/\D/g, '') : '';
+        const rawPromoStr = cols[colPromo] !== undefined ? cols[colPromo].replace(/\D/g, '') : '';
+        const rawStockStr = cols[colStock] !== undefined ? cols[colStock].replace(/\D/g, '') : '';
+        const rawCategory = (cols[colCategory] || '').trim();
+        const rawBrand = (cols[colBrand] || '').trim();
+        const rawDesc = (cols[colDesc] || '').trim();
+        const rawImg = (cols[colImg] || '').trim();
 
-        const entry: {price?: number; promoPrice?: number | null; stock?: number} = {};
-        if (rawPrice) entry.price = Number(rawPrice);
-        if (cols[4] !== undefined) entry.promoPrice = rawPromo ? Number(rawPromo) : null;
-        if (rawStock) entry.stock = Number(rawStock);
+        const matchedIdx =
+          (rawSku && skuIndex.has(rawSku) ? skuIndex.get(rawSku) : undefined) ??
+          (rawName && nameIndex.has(rawName.toLowerCase()) ? nameIndex.get(rawName.toLowerCase()) : undefined);
 
-        if (sku) updatesBySku.set(sku, entry);
-        if (name) updatesByName.set(name, entry);
+        if (matchedIdx !== undefined && matchedIdx >= 0) {
+          const existing = nextProducts[matchedIdx];
+          const nextPrice = rawPriceStr ? Math.max(0, Number(rawPriceStr)) : existing.price;
+          const nextPromo =
+            cols[colPromo] === undefined
+              ? existing.promoPrice && existing.promoPrice < nextPrice
+                ? existing.promoPrice
+                : null
+              : rawPromoStr && Number(rawPromoStr) > 0 && Number(rawPromoStr) < nextPrice
+                ? Number(rawPromoStr)
+                : null;
+          const nextStock = rawStockStr ? Math.max(0, Number(rawStockStr)) : existing.stock;
+          const nextCat = rawCategory ? resolveCategorySlug(rawCategory, existing.name) : existing.categorySlug;
+
+          nextProducts[matchedIdx] = {
+            ...existing,
+            weight: rawWeight || existing.weight,
+            price: nextPrice,
+            promoPrice: nextPromo,
+            stock: nextStock,
+            categorySlug: nextCat,
+            brand: rawBrand || existing.brand,
+            description: rawDesc || existing.description,
+            imageUrl: isSafeImageUrl(rawImg) ? rawImg : existing.imageUrl,
+          };
+          updatedCount += 1;
+        } else if (matchedIdx === undefined && rawName) {
+          const price = rawPriceStr ? Math.max(0, Number(rawPriceStr)) : 0;
+          const promoCandidate = rawPromoStr ? Math.max(0, Number(rawPromoStr)) : 0;
+          const promoPrice = promoCandidate > 0 && promoCandidate < price ? promoCandidate : null;
+          const stock = rawStockStr ? Math.max(0, Number(rawStockStr)) : 20;
+          const catSlug = resolveCategorySlug(rawCategory, rawName);
+          const sku = rawSku || `RH-SHP-${String(products.length + created.length + 1).padStart(3, '0')}`;
+          const newProd: Product = {
+            id: `csv-${Date.now()}-${i}`,
+            sku,
+            name: rawName,
+            brand: rawBrand || 'RH Frozen',
+            categorySlug: catSlug,
+            weight: rawWeight || '1 Pack',
+            price,
+            promoPrice,
+            stock,
+            description:
+              rawDesc ||
+              `${rawName} tersedia di RH Frozen Food. Cocok untuk stok keluarga maupun kebutuhan usaha kuliner.`,
+            storageTips: 'Simpan beku pada suhu -18°C.',
+            imageUrl: isSafeImageUrl(rawImg) ? rawImg : getFallbackImageForCategory(catSlug),
+            isActive: true,
+            isBestseller: false,
+            isNew: true,
+            createdAt: today,
+          };
+          created.push(newProd);
+          skuIndex.set(sku.toUpperCase(), -1);
+          nameIndex.set(rawName.toLowerCase(), -1);
+        }
       }
 
-      let updatedCount = 0;
-      const next = products.map((p) => {
-        const patch =
-          updatesBySku.get(p.sku.toUpperCase()) ||
-          updatesByName.get(p.name.toLowerCase());
-        if (!patch) return p;
-        const nextPrice = patch.price && patch.price > 0 ? patch.price : p.price;
-        const nextPromo =
-          patch.promoPrice === undefined
-            ? p.promoPrice && p.promoPrice < nextPrice
-              ? p.promoPrice
-              : null
-            : patch.promoPrice && patch.promoPrice > 0 && patch.promoPrice < nextPrice
-              ? patch.promoPrice
-              : null;
-        const nextStock = patch.stock !== undefined ? patch.stock : p.stock;
-        updatedCount += 1;
-        return {...p, price: nextPrice, promoPrice: nextPromo, stock: nextStock};
-      });
-
-      if (updatedCount > 0) {
-        onSaveProducts(next);
-        setBulkMsg(`Berhasil memperbarui harga/stok untuk ${updatedCount} produk dari file CSV.`);
+      if (updatedCount > 0 || created.length > 0) {
+        onSaveProducts([...created, ...nextProducts]);
+        const parts: string[] = [];
+        if (updatedCount > 0) parts.push(`memperbarui ${updatedCount} produk`);
+        if (created.length > 0) parts.push(`menambahkan ${created.length} produk baru`);
+        setBulkMsg(`Berhasil ${parts.join(' dan ')} dari file CSV.`);
       } else {
-        setBulkMsg('Tidak ada SKU atau nama produk yang cocok di file CSV.');
+        setBulkMsg('Tidak ada SKU atau nama produk yang dapat dibaca dari file CSV.');
       }
     } catch {
-      setBulkMsg('Gagal membaca file CSV. Pastikan format file menggunakan koma (,).');
+      setBulkMsg('Gagal membaca file CSV. Pastikan format file menggunakan koma (,) atau titik koma (;).');
     }
   };
 
@@ -701,7 +869,7 @@ export function AdminDashboard({
           <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700 leading-relaxed">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#083358]" />
             <p>
-              <strong className="text-[#083358]">Penyesuaian Harga Shopee:</strong> Website belum terhubung ke API resmi Shopee sehingga harga tidak tersinkron otomatis. Anda dapat langsung mengetik <strong>Harga Normal</strong>, <strong>Harga Promo</strong>, dan <strong>Stok</strong> di tabel bawah ini, atau gunakan tombol <strong>Ekspor / Impor CSV</strong> untuk memperbarui 50 produk sekaligus.
+              <strong className="text-[#083358]">Impor Massal Produk & Harga Shopee:</strong> Shopee belum terhubung otomatis sehingga katalog tidak tertarik sendiri dari link toko. Gunakan <strong>Ekspor CSV</strong> untuk mengunduh template, tambahkan semua baris produk Shopee (kolom opsional: <em>Kategori, Merek, Deskripsi, URL Gambar</em>), lalu klik <strong>Impor CSV Produk</strong> untuk memperbarui harga/stok sekaligus menambahkan produk baru secara massal.
             </p>
           </div>
 
@@ -727,7 +895,7 @@ export function AdminDashboard({
               </button>
               <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#083358] hover:bg-[#0C4A6E] text-white text-xs font-bold cursor-pointer">
                 <Upload className="w-3.5 h-3.5" />
-                <span>Impor CSV Harga</span>
+                <span>Impor CSV Produk</span>
                 <input
                   type="file"
                   accept=".csv,text/csv"
@@ -1350,6 +1518,10 @@ export function AdminDashboard({
                   </label>
                   <div className="flex gap-1.5 flex-wrap">
                     {[
+                      {label: 'Pancake Durian', url: ASSET_IMAGES.shopeePancakeDurian},
+                      {label: 'Udang Keju', url: ASSET_IMAGES.shopeeUdangKeju},
+                      {label: 'Richeese Naget', url: ASSET_IMAGES.shopeeRicheeseNaget},
+                      {label: 'Sosis Solo ASRI', url: ASSET_IMAGES.shopeeSosisSoloAsri},
                       {label: 'Nugget Champ', url: ASSET_IMAGES.nuggetChamp},
                       {label: 'Nugget Fiesta', url: ASSET_IMAGES.nuggetFiesta},
                       {label: 'Nugget So Good', url: ASSET_IMAGES.nuggetSoGood},

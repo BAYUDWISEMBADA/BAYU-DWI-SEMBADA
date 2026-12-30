@@ -17,7 +17,7 @@ const KEYS = {
   adminPin: 'rh_ff_admin_local_pin_v1',
 } as const;
 
-const CURRENT_PHOTO_VERSION = '3';
+const CURRENT_PHOTO_VERSION = '6';
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -53,7 +53,9 @@ export const storeRepository = {
     const photoVer = localStorage.getItem(KEYS.productsPhotoVersion);
     if (photoVer !== CURRENT_PHOTO_VERSION) {
       const defaultsById = new Map(INITIAL_PRODUCTS.map((p) => [p.id, p]));
-      const migrated = loaded.map((item) => {
+      const loadedIds = new Set(loaded.map((p) => p.id));
+      const missingNewDefaults = INITIAL_PRODUCTS.filter((p) => !loadedIds.has(p.id));
+      const updatedExisting = loaded.map((item) => {
         const isCustomUpload = item.imageUrl.startsWith('data:image/');
         const def = defaultsById.get(item.id);
         if (!isCustomUpload && def) {
@@ -65,6 +67,7 @@ export const storeRepository = {
         }
         return item;
       });
+      const migrated = [...missingNewDefaults, ...updatedExisting];
       writeJson(KEYS.products, migrated);
       localStorage.setItem(KEYS.productsPhotoVersion, CURRENT_PHOTO_VERSION);
       return migrated;
@@ -81,6 +84,13 @@ export const storeRepository = {
     const loaded = readJson<Category[]>(KEYS.categories, []);
     if (!Array.isArray(loaded) || loaded.length === 0) {
       return INITIAL_CATEGORIES;
+    }
+    const existingSlugs = new Set(loaded.map((c) => c.slug));
+    const missing = INITIAL_CATEGORIES.filter((c) => !existingSlugs.has(c.slug));
+    if (missing.length > 0) {
+      const merged = [...loaded, ...missing];
+      writeJson(KEYS.categories, merged);
+      return merged;
     }
     return loaded;
   },
