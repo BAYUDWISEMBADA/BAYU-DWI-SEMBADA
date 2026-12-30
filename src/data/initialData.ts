@@ -72,6 +72,11 @@ export const INITIAL_SETTINGS: StoreSettings = {
   freeShippingThreshold: 150000,
   operatingHours: 'Senin – Minggu, 08.00 – 21.00 WIB',
   storeAddress: 'Pemesanan online & konfirmasi area layanan via WhatsApp 085875273824',
+  qrisNmid: 'ID1026523833063',
+  qrisImageUrl: '',
+  bankBcaAccount: '4240397582',
+  bankBniAccount: '1847226406',
+  paymentDeadlineText: 'Pembayaran maksimal 1 jam setelah checkout',
 };
 
 export const INITIAL_CATEGORIES: Category[] = [

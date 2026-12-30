@@ -665,6 +665,18 @@ export function AdminDashboard({
     }
   };
 
+  const handleQrisUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      setSettingsDraft((prev) => ({...prev, qrisImageUrl: dataUrl}));
+      setSettingsMsg('Gambar QRIS siap disimpan. Klik Simpan Pengaturan untuk menerapkan.');
+    } catch (err) {
+      setSettingsMsg(err instanceof Error ? err.message : 'Gagal membaca file QRIS.');
+    }
+  };
+
   const handleSaveSettingsSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSaveSettings(settingsDraft);
@@ -1327,6 +1339,91 @@ export function AdminDashboard({
                 }
                 className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono tabular-nums"
               />
+            </div>
+          </div>
+
+          {/* Akun Pembayaran Resmi */}
+          <div className="pt-4 border-t border-[#CBE6F7] space-y-4">
+            <div>
+              <h3 className="font-display font-bold text-base text-[#083358]">
+                Akun Pembayaran Resmi (QRIS, BCA & BNI)
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Ditampilkan otomatis di halaman Checkout, konfirmasi WhatsApp, dan Panduan Pemesanan.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#083358] mb-1">NMID QRIS</label>
+                <input
+                  type="text"
+                  value={settingsDraft.qrisNmid || ''}
+                  onChange={(e) => setSettingsDraft((p) => ({...p, qrisNmid: e.target.value}))}
+                  placeholder="ID1026523833063"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#083358] mb-1">Batas Waktu Pembayaran</label>
+                <input
+                  type="text"
+                  value={settingsDraft.paymentDeadlineText || ''}
+                  onChange={(e) => setSettingsDraft((p) => ({...p, paymentDeadlineText: e.target.value}))}
+                  placeholder="Pembayaran maksimal 1 jam setelah checkout"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#083358] mb-1">Nomor Rekening BCA</label>
+                <input
+                  type="text"
+                  value={settingsDraft.bankBcaAccount || ''}
+                  onChange={(e) => setSettingsDraft((p) => ({...p, bankBcaAccount: e.target.value}))}
+                  placeholder="4240397582"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#083358] mb-1">Nomor Rekening BNI</label>
+                <input
+                  type="text"
+                  value={settingsDraft.bankBniAccount || ''}
+                  onChange={(e) => setSettingsDraft((p) => ({...p, bankBniAccount: e.target.value}))}
+                  placeholder="1847226406"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              {settingsDraft.qrisImageUrl && (
+                <img
+                  src={settingsDraft.qrisImageUrl}
+                  alt="Preview QRIS"
+                  referrerPolicy="no-referrer"
+                  className="w-20 h-20 rounded-lg border border-[#CBE6F7] bg-white object-contain p-1"
+                />
+              )}
+              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#083358] text-white text-xs font-bold cursor-pointer hover:bg-[#0C4A6E]">
+                <ImagePlus className="w-4 h-4" />
+                <span>{settingsDraft.qrisImageUrl ? 'Ganti Gambar QRIS' : 'Unggah Gambar QRIS (Opsional)'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleQrisUpload}
+                  className="sr-only"
+                />
+              </label>
+              {settingsDraft.qrisImageUrl && (
+                <button
+                  type="button"
+                  onClick={() => setSettingsDraft((prev) => ({...prev, qrisImageUrl: ''}))}
+                  className="px-3 py-2 rounded-lg border border-[#CBE6F7] text-xs font-semibold text-slate-600 hover:bg-[#EFF8FF]"
+                >
+                  Hapus Gambar QRIS
+                </button>
+              )}
             </div>
           </div>
 

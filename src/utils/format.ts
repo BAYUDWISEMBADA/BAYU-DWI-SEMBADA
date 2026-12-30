@@ -2,6 +2,7 @@ import type {
   CartItem,
   CustomerCheckoutInfo,
   InstantCourierId,
+  PaymentMethodId,
   Product,
   ShippingMethod,
   StoreSettings,
@@ -179,6 +180,19 @@ export function buildCourierBookingSummary(params: {
   ].join('\n');
 }
 
+export function getPaymentMethodLabel(method?: PaymentMethodId): string {
+  switch (method) {
+    case 'qris':
+      return 'QRIS';
+    case 'bca':
+      return 'Transfer Bank BCA';
+    case 'bni':
+      return 'Transfer Bank BNI';
+    default:
+      return 'QRIS / Transfer Bank (BCA / BNI)';
+  }
+}
+
 export function buildCheckoutWhatsappMessage(params: {
   orderCode: string;
   customer: CustomerCheckoutInfo;
@@ -188,8 +202,9 @@ export function buildCheckoutWhatsappMessage(params: {
   shippingPendingConfirm: boolean;
   total: number;
   storeName: string;
+  settings?: StoreSettings;
 }): string {
-  const {orderCode, customer, items, subtotal, shippingFee, shippingPendingConfirm, total, storeName} = params;
+  const {orderCode, customer, items, subtotal, shippingFee, shippingPendingConfirm, total, storeName, settings} = params;
   const lines = items.map((item, idx) => {
     const unitLabel = item.kind === 'bundle' ? 'paket' : 'pcs';
     return `${idx + 1}. ${item.name} (${item.weightOrSummary}) – ${item.quantity} ${unitLabel} × ${formatRupiah(item.unitPrice)} = ${formatRupiah(item.unitPrice * item.quantity)}`;
@@ -208,6 +223,20 @@ export function buildCheckoutWhatsappMessage(params: {
       ? 'Rp 0 (Gratis)'
       : formatRupiah(shippingFee);
 
+  const qrisNmid = settings?.qrisNmid || 'ID1026523833063';
+  const bcaAcc = settings?.bankBcaAccount || '4240397582';
+  const bniAcc = settings?.bankBniAccount || '1847226406';
+  const deadline = settings?.paymentDeadlineText || 'Pembayaran maksimal 1 jam setelah checkout';
+
+  const paymentAccountLine =
+    customer.paymentMethod === 'qris'
+      ? `QRIS (NMID: ${qrisNmid})`
+      : customer.paymentMethod === 'bca'
+        ? `Transfer Bank BCA: ${bcaAcc}`
+        : customer.paymentMethod === 'bni'
+          ? `Transfer Bank BNI: ${bniAcc}`
+          : `QRIS NMID ${qrisNmid} / BCA ${bcaAcc} / BNI ${bniAcc}`;
+
   return [
     `Halo ${storeName}, saya ingin melakukan pemesanan.`,
     `Kode Draft Pesanan: ${orderCode}`,
@@ -216,6 +245,8 @@ export function buildCheckoutWhatsappMessage(params: {
     `Nomor WhatsApp: ${customer.whatsapp}`,
     `Alamat: ${fullAddress}`,
     `Metode Pengiriman: ${getShippingMethodLabel(customer.shippingMethod)}`,
+    `Metode Pembayaran: ${paymentAccountLine}`,
+    `Batas Waktu: ${deadline}`,
     '',
     'DETAIL PESANAN:',
     '',
@@ -232,6 +263,9 @@ export function buildCheckoutWhatsappMessage(params: {
     courier
       ? `Mohon konfirmasi ketersediaan stok, titik pickup, dan pemesanan kurir ${courier.name}.`
       : 'Mohon konfirmasi ketersediaan stok dan total pembayaran.',
+    customer.paymentMethod === 'qris'
+      ? 'Mohon kirimkan gambar kode QRIS resmi apabila diperlukan untuk pembayaran.'
+      : 'Bukti transfer akan saya kirim setelah konfirmasi admin.',
     '',
     'Terima kasih.',
   ].join('\n');

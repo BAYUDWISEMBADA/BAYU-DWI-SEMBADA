@@ -10,6 +10,7 @@ import {
 import type {StoreSettings} from '../types.ts';
 import {INSTANT_COURIERS, buildWhatsappUrl} from '../utils/format.ts';
 import {ShopeeIcon, WhatsAppIcon} from './BrandIcons.tsx';
+import {PaymentAccountsCard} from './PaymentAccountsCard.tsx';
 
 interface InfoPageProps {
   settings: StoreSettings;
@@ -219,6 +220,19 @@ export function OrderGuidePage({settings, onShopNow}: InfoPageProps) {
             </a>
           ))}
         </div>
+      </div>
+
+      {/* Official Payment Accounts */}
+      <div className="space-y-3">
+        <div>
+          <h2 className="font-display font-bold text-xl text-[#083358]">
+            Metode Pembayaran Resmi
+          </h2>
+          <p className="text-sm text-slate-600 mt-1">
+            Lakukan pembayaran melalui QRIS atau transfer bank resmi berikut setelah mengonfirmasi stok bersama admin WhatsApp.
+          </p>
+        </div>
+        <PaymentAccountsCard settings={settings} />
       </div>
 
       <div className="bg-white rounded-xl border border-[#CBE6F7] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">

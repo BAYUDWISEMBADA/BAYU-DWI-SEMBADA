@@ -12,6 +12,7 @@ import type {
   CartItem,
   CustomerCheckoutInfo,
   OrderRecord,
+  PaymentMethodId,
   ShippingMethod,
   StoreSettings,
 } from '../types.ts';
@@ -26,6 +27,7 @@ import {
   getShippingMethodLabel,
 } from '../utils/format.ts';
 import {ShopeeIcon, WhatsAppIcon} from './BrandIcons.tsx';
+import {PaymentAccountsCard} from './PaymentAccountsCard.tsx';
 import {ProductImage} from './ProductImage.tsx';
 
 interface CheckoutPageProps {
@@ -49,6 +51,7 @@ export function CheckoutPage({
     city: '',
     notes: '',
     shippingMethod: 'local_courier',
+    paymentMethod: 'qris',
   });
   const [errors, setErrors] = useState<Partial<Record<keyof CustomerCheckoutInfo, string>>>({});
   const [submittedOrder, setSubmittedOrder] = useState<OrderRecord | null>(null);
@@ -101,6 +104,7 @@ export function CheckoutPage({
       shippingPendingConfirm: shipping.pendingConfirm,
       total,
       storeName: settings.storeName,
+      settings,
     });
 
     const newOrder: OrderRecord = {
@@ -234,6 +238,13 @@ export function CheckoutPage({
               </div>
             </div>
           )}
+
+          <div className="mb-5">
+            <PaymentAccountsCard
+              settings={settings}
+              selectedMethod={submittedOrder.customer.paymentMethod}
+            />
+          </div>
 
           <div className="bg-[#EFF8FF] border border-[#CBE6F7] rounded-xl p-4 mb-5">
             <div className="flex items-center justify-between mb-2">
@@ -566,6 +577,57 @@ export function CheckoutPage({
             </div>
           </div>
 
+          {/* Payment method selector */}
+          <div className="space-y-2.5 pt-2 border-t border-[#E0F2FE]">
+            <p className="text-xs font-semibold text-[#083358]">
+              Metode Pembayaran
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {(
+                [
+                  {id: 'qris', label: 'QRIS', badge: 'QRIS', bg: 'bg-[#083358]', sub: `NMID ${settings.qrisNmid || 'ID1026523833063'}`},
+                  {id: 'bca', label: 'Bank BCA', badge: 'BCA', bg: 'bg-[#0066AE]', sub: settings.bankBcaAccount || '4240397582'},
+                  {id: 'bni', label: 'Bank BNI', badge: 'BNI', bg: 'bg-[#F15A24]', sub: settings.bankBniAccount || '1847226406'},
+                ] as Array<{id: PaymentMethodId; label: string; badge: string; bg: string; sub: string}>
+              ).map((pm) => {
+                const selected = (customer.paymentMethod || 'qris') === pm.id;
+                return (
+                  <label
+                    key={pm.id}
+                    className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-all ${
+                      selected
+                        ? 'border-[#0284C7] bg-[#EFF8FF] shadow-xs'
+                        : 'border-[#CBE6F7] hover:border-[#7DD3FC] bg-white'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value={pm.id}
+                      checked={selected}
+                      onChange={() =>
+                        setCustomer((prev) => ({...prev, paymentMethod: pm.id}))
+                      }
+                      className="mt-1 accent-[#0284C7]"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`${pm.bg} text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded tracking-wide shrink-0`}>
+                          {pm.badge}
+                        </span>
+                        <span className="text-xs font-bold text-[#083358]">{pm.label}</span>
+                      </div>
+                      <p className="font-mono text-[10px] text-slate-600 mt-1 truncate">{pm.sub}</p>
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
+            <p className="text-[11px] font-semibold text-amber-800">
+              {settings.paymentDeadlineText || 'Pembayaran maksimal 1 jam setelah checkout'}.
+            </p>
+          </div>
+
           <div>
             <label htmlFor="chk-notes" className="block text-xs font-semibold text-[#083358] mb-1.5">
               Catatan Pesanan (Opsional)
@@ -640,6 +702,12 @@ export function CheckoutPage({
               </span>
             </div>
           </div>
+
+          <PaymentAccountsCard
+            settings={settings}
+            selectedMethod={customer.paymentMethod || 'qris'}
+            compact
+          />
 
           <button
             type="submit"

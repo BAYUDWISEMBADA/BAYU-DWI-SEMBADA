@@ -81,6 +81,8 @@ export type OrderStatus =
   | 'Selesai'
   | 'Dibatalkan';
 
+export type PaymentMethodId = 'qris' | 'bca' | 'bni';
+
 export interface CustomerCheckoutInfo {
   fullName: string;
   whatsapp: string;
@@ -89,6 +91,7 @@ export interface CustomerCheckoutInfo {
   city: string;
   notes: string;
   shippingMethod: ShippingMethod;
+  paymentMethod?: PaymentMethodId;
 }
 
 export interface OrderRecord {
@@ -118,6 +121,11 @@ export interface StoreSettings {
   freeShippingThreshold: number;
   operatingHours: string;
   storeAddress: string;
+  qrisNmid?: string;
+  qrisImageUrl?: string;
+  bankBcaAccount?: string;
+  bankBniAccount?: string;
+  paymentDeadlineText?: string;
 }
 
 export type PageView =

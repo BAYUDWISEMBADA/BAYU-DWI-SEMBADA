@@ -119,6 +119,10 @@ export const storeRepository = {
       logoUrl: isOldGeneratedLogo ? INITIAL_SETTINGS.logoUrl : loaded.logoUrl!,
       shopeeUrl: loaded.shopeeUrl || INITIAL_SETTINGS.shopeeUrl,
       whatsappNumber: loaded.whatsappNumber || INITIAL_SETTINGS.whatsappNumber,
+      qrisNmid: loaded.qrisNmid || INITIAL_SETTINGS.qrisNmid,
+      bankBcaAccount: loaded.bankBcaAccount || INITIAL_SETTINGS.bankBcaAccount,
+      bankBniAccount: loaded.bankBniAccount || INITIAL_SETTINGS.bankBniAccount,
+      paymentDeadlineText: loaded.paymentDeadlineText || INITIAL_SETTINGS.paymentDeadlineText,
     };
   },
   saveSettings(settings: StoreSettings): void {
