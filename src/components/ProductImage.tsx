@@ -26,18 +26,18 @@ export function ProductImage({
   if (!validSrc) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#E8EDF2] text-[#102B46]/60 p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#E0F2FE] text-[#0369A1]/70 p-4 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Snowflake className="w-7 h-7 mb-1.5 text-[#102B46]/40" />
+        <Snowflake className="w-7 h-7 mb-1.5 text-[#0284C7]/60" />
         <span className="text-xs font-medium line-clamp-2 max-w-[14ch]">{alt}</span>
       </div>
     );
   }
 
   return (
-    <div className={`overflow-hidden bg-[#ECEFF3] ${className}`}>
+    <div className={`overflow-hidden bg-[#E0F2FE]/60 ${className}`}>
       <img
         src={src}
         alt={alt}

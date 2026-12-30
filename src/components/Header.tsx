@@ -35,7 +35,7 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <header className="sticky top-0 z-40 w-full bg-[#F5FBFF]/95 backdrop-blur-md border-b border-[#BAE6FD]/80 shadow-xs">
       {settings.showAnnouncement && !bannerDismissed && (
         <div className="announcement-vibrant-bg text-white text-xs h-8 px-4 flex items-center justify-center relative">
           <p className="truncate pr-6 max-w-5xl text-center font-medium">
@@ -45,7 +45,7 @@ export function Header({
             type="button"
             onClick={() => setBannerDismissed(true)}
             aria-label="Tutup pengumuman"
-            className="absolute right-3 p-1 text-white/75 hover:text-white transition-colors"
+            className="absolute right-3 p-1 text-white/80 hover:text-white transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -53,13 +53,13 @@ export function Header({
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
-        {/* Zone 1: Brand lockup with lively breathing logo */}
+        {/* Zone 1: Brand lockup with lively breathing frost logo */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="group flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B46] rounded-md"
+          className="group flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] rounded-md"
         >
-          <div className="w-10 h-10 rounded-lg bg-black border border-[#F59E0B]/40 overflow-hidden shrink-0 animate-header-logo transition-transform duration-200 group-hover:scale-105">
+          <div className="w-10 h-10 rounded-lg bg-black border border-[#38BDF8]/60 overflow-hidden shrink-0 animate-header-logo transition-transform duration-200 group-hover:scale-105">
             <img
               src={settings.logoUrl}
               alt="Logo RH FROZEN FOOD"
@@ -67,13 +67,13 @@ export function Header({
               className="w-full h-full object-contain"
             />
           </div>
-          <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#0B223B] via-[#1B4A78] to-[#C62828] whitespace-nowrap">
+          <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#062C4F] via-[#0284C7] to-[#0EA5E9] whitespace-nowrap">
             {settings.storeName}
           </span>
         </button>
 
         {/* Zone 2: Clean single-line nav links (desktop) */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#0C4A6E]/80">
           {navItems.map((item) => {
             const active = currentPage === item.page;
             return (
@@ -83,8 +83,8 @@ export function Header({
                 onClick={() => handleNav(item.page)}
                 className={`py-1 whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                   active
-                    ? 'border-[#E53935] text-[#102B46] font-bold'
-                    : 'border-transparent hover:text-[#1B4A78] hover:border-[#F59E0B]/70'
+                    ? 'border-[#0284C7] text-[#083358] font-bold'
+                    : 'border-transparent hover:text-[#0284C7] hover:border-[#7DD3FC]'
                 }`}
               >
                 {item.label}
@@ -107,12 +107,12 @@ export function Header({
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg bg-gradient-to-r from-[#102B46] to-[#1B4A78] hover:from-[#163B5F] hover:to-[#245E96] text-white text-sm font-semibold shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935]"
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg bg-gradient-to-r from-[#0369A1] to-[#0284C7] hover:from-[#075985] hover:to-[#0369A1] text-white text-sm font-semibold shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
             aria-label={`Buka keranjang belanja (${cartCount} item)`}
           >
             <ShoppingBag className="w-4 h-4 text-[#FACC15]" />
             <span className="hidden sm:inline">Keranjang</span>
-            <span className="tabular-nums font-mono text-xs bg-[#E53935] text-white px-1.5 py-0.5 rounded font-bold">
+            <span className="tabular-nums font-mono text-xs bg-[#062C4F] text-[#BAE6FD] px-1.5 py-0.5 rounded font-bold">
               {cartCount}
             </span>
           </button>
@@ -120,7 +120,7 @@ export function Header({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-[#102B46] hover:bg-slate-50"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#BAE6FD] text-[#083358] hover:bg-[#E0F2FE]"
             aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={mobileOpen}
           >
@@ -131,7 +131,7 @@ export function Header({
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 animate-panel-enter">
+        <div className="md:hidden border-t border-[#BAE6FD] bg-[#F5FBFF] px-4 py-4 animate-panel-enter">
           <nav className="flex flex-col space-y-1">
             {navItems.map((item) => (
               <button
@@ -140,8 +140,8 @@ export function Header({
                 onClick={() => handleNav(item.page)}
                 className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   currentPage === item.page
-                    ? 'bg-[#F4F6F8] text-[#102B46] font-semibold'
-                    : 'text-slate-700 hover:bg-[#F4F6F8]'
+                    ? 'bg-[#E0F2FE] text-[#083358] font-semibold'
+                    : 'text-[#0C4A6E] hover:bg-[#E0F2FE]/70'
                 }`}
               >
                 {item.label}
@@ -152,8 +152,8 @@ export function Header({
               onClick={() => handleNav('guide')}
               className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 currentPage === 'guide'
-                  ? 'bg-[#F4F6F8] text-[#102B46] font-semibold'
-                  : 'text-slate-700 hover:bg-[#F4F6F8]'
+                  ? 'bg-[#E0F2FE] text-[#083358] font-semibold'
+                  : 'text-[#0C4A6E] hover:bg-[#E0F2FE]/70'
               }`}
             >
               Cara Pemesanan
@@ -163,8 +163,8 @@ export function Header({
               onClick={() => handleNav('contact')}
               className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 currentPage === 'contact'
-                  ? 'bg-[#F4F6F8] text-[#102B46] font-semibold'
-                  : 'text-slate-700 hover:bg-[#F4F6F8]'
+                  ? 'bg-[#E0F2FE] text-[#083358] font-semibold'
+                  : 'text-[#0C4A6E] hover:bg-[#E0F2FE]/70'
               }`}
             >
               Kontak
@@ -174,13 +174,13 @@ export function Header({
               onClick={() => handleNav('admin')}
               className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 currentPage === 'admin'
-                  ? 'bg-[#F4F6F8] text-[#102B46] font-semibold'
-                  : 'text-slate-500 hover:bg-[#F4F6F8]'
+                  ? 'bg-[#E0F2FE] text-[#083358] font-semibold'
+                  : 'text-slate-500 hover:bg-[#E0F2FE]/70'
               }`}
             >
               Dashboard Admin
             </button>
-            <div className="pt-3 mt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+            <div className="pt-3 mt-2 border-t border-[#BAE6FD]/60 grid grid-cols-2 gap-2">
               <a
                 href={settings.shopeeUrl}
                 target="_blank"
@@ -194,7 +194,7 @@ export function Header({
                 href={buildWhatsappUrl(settings.whatsappNumber, 'Halo RH Frozen Food, saya ingin bertanya tentang produk.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#102B46] text-white text-xs font-semibold hover:bg-[#1B3D60] transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#0369A1] text-white text-xs font-semibold hover:bg-[#075985] transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 <span>WhatsApp Admin</span>

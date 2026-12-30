@@ -166,14 +166,14 @@ export function CheckoutPage({
     const orderedCourier = getInstantCourierInfo(submittedOrder.customer.shippingMethod);
     return (
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#CBE6F7] p-6 sm:p-8 shadow-sm">
           <div className="flex items-start gap-3 mb-5">
             <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0 mt-0.5" />
             <div>
               <p className="text-xs font-semibold text-emerald-700 mb-0.5">
                 Draft Pesanan Disiapkan · {submittedOrder.orderCode}
               </p>
-              <h1 className="font-display font-bold text-2xl text-[#102B46]">
+              <h1 className="font-display font-bold text-2xl text-[#083358]">
                 Silakan Lanjutkan Konfirmasi di WhatsApp
               </h1>
               <p className="text-sm text-slate-600 mt-1">
@@ -184,7 +184,7 @@ export function CheckoutPage({
           </div>
 
           {orderedCourier && (
-            <div className="rounded-xl border border-slate-200 bg-[#F4F7FB] p-4 mb-5 space-y-3">
+            <div className="rounded-xl border border-[#BAE6FD] bg-[#EFF8FF] p-4 mb-5 space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span
@@ -193,7 +193,7 @@ export function CheckoutPage({
                     {orderedCourier.badgeText}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-[#102B46]">
+                    <p className="text-sm font-bold text-[#083358]">
                       Kurir Dipilih: {orderedCourier.name} ({orderedCourier.shortName})
                     </p>
                     <p className="text-xs text-slate-600">
@@ -226,7 +226,7 @@ export function CheckoutPage({
                 <button
                   type="button"
                   onClick={() => handleCopyCourierSummary(submittedOrder)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-[#102B46] text-xs font-semibold hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#BAE6FD] text-[#083358] text-xs font-semibold hover:bg-[#E0F2FE] transition-colors"
                 >
                   {copiedCourier ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedCourier ? 'Detail Disalin' : 'Salin Detail untuk Kurir'}</span>
@@ -235,13 +235,13 @@ export function CheckoutPage({
             </div>
           )}
 
-          <div className="bg-[#F4F6F8] rounded-xl p-4 mb-5">
+          <div className="bg-[#EFF8FF] border border-[#CBE6F7] rounded-xl p-4 mb-5">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-semibold text-[#102B46]">Isi Pesan WhatsApp Otomatis</p>
+              <p className="text-xs font-semibold text-[#083358]">Isi Pesan WhatsApp Otomatis</p>
               <button
                 type="button"
                 onClick={handleCopyMessage}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#102B46] hover:text-[#E53935]"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] hover:text-[#083358]"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Tersalin' : 'Salin Pesan'}</span>
@@ -257,7 +257,7 @@ export function CheckoutPage({
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#102B46] hover:bg-[#1B3D60] text-white text-sm font-bold transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#083358] hover:from-[#0EA5E9] hover:to-[#0C4A6E] text-white text-sm font-bold transition-all shadow-sm"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               <span>Buka WhatsApp ({settings.whatsappNumber})</span>
@@ -273,14 +273,14 @@ export function CheckoutPage({
             </a>
           </div>
 
-          <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-6 pt-5 border-t border-[#E0F2FE] flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-slate-500">
               Catatan: Draft pesanan ini juga tersimpan pada riwayat lokal browser untuk tampilan dashboard admin demo.
             </p>
             <button
               type="button"
               onClick={onBackToCatalog}
-              className="text-sm font-semibold text-[#102B46] hover:underline"
+              className="text-sm font-semibold text-[#0284C7] hover:text-[#083358] hover:underline"
             >
               Kembali Belanja
             </button>
@@ -293,10 +293,10 @@ export function CheckoutPage({
   if (items.length === 0) {
     return (
       <section className="max-w-xl mx-auto px-4 py-16 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#102B46]/50 mx-auto mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center text-[#0284C7] mx-auto mb-4">
           <ShoppingBag className="w-8 h-8" />
         </div>
-        <h1 className="font-display font-bold text-2xl text-[#102B46] mb-2">
+        <h1 className="font-display font-bold text-2xl text-[#083358] mb-2">
           Belum ada produk di keranjang
         </h1>
         <p className="text-sm text-slate-600 mb-6">
@@ -305,7 +305,7 @@ export function CheckoutPage({
         <button
           type="button"
           onClick={onBackToCatalog}
-          className="px-6 py-3 rounded-lg bg-[#102B46] text-white text-sm font-bold hover:bg-[#1B3D60]"
+          className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#0EA5E9] hover:to-[#0284C7] text-white text-sm font-bold transition-all shadow-sm"
         >
           Mulai Belanja Sekarang
         </button>
@@ -318,14 +318,14 @@ export function CheckoutPage({
       <button
         type="button"
         onClick={onBackToCatalog}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#102B46] mb-6"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0369A1] hover:text-[#083358] mb-6"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Kembali ke Katalog</span>
       </button>
 
       <div className="mb-8">
-        <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#102B46]">
+        <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#083358]">
           Checkout & Pemesanan WhatsApp
         </h1>
         <p className="text-sm text-slate-600 mt-1">
@@ -335,15 +335,15 @@ export function CheckoutPage({
 
       <form onSubmit={handleCheckoutSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Form column */}
-        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 sm:p-7 space-y-5">
-          <h2 className="font-display font-bold text-lg text-[#102B46] border-b border-slate-100 pb-3">
+        <div className="lg:col-span-7 bg-white rounded-xl border border-[#CBE6F7] p-5 sm:p-7 space-y-5 shadow-xs">
+          <h2 className="font-display font-bold text-lg text-[#083358] border-b border-[#E0F2FE] pb-3">
             Data Pemesan & Pengiriman
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="chk-name" className="block text-xs font-semibold text-[#102B46] mb-1.5">
-                Nama Lengkap <span className="text-[#E53935]">*</span>
+              <label htmlFor="chk-name" className="block text-xs font-semibold text-[#083358] mb-1.5">
+                Nama Lengkap <span className="text-[#DC2626]">*</span>
               </label>
               <input
                 id="chk-name"
@@ -351,14 +351,14 @@ export function CheckoutPage({
                 value={customer.fullName}
                 onChange={(e) => setCustomer((prev) => ({...prev, fullName: e.target.value}))}
                 placeholder="Contoh: Rina Wijaya"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-sm text-[#083358] focus:bg-white focus:border-[#0284C7] focus:outline-none"
               />
-              {errors.fullName && <p className="text-xs text-[#E53935] mt-1">{errors.fullName}</p>}
+              {errors.fullName && <p className="text-xs text-[#DC2626] mt-1">{errors.fullName}</p>}
             </div>
 
             <div>
-              <label htmlFor="chk-wa" className="block text-xs font-semibold text-[#102B46] mb-1.5">
-                Nomor WhatsApp <span className="text-[#E53935]">*</span>
+              <label htmlFor="chk-wa" className="block text-xs font-semibold text-[#083358] mb-1.5">
+                Nomor WhatsApp <span className="text-[#DC2626]">*</span>
               </label>
               <input
                 id="chk-wa"
@@ -366,15 +366,15 @@ export function CheckoutPage({
                 value={customer.whatsapp}
                 onChange={(e) => setCustomer((prev) => ({...prev, whatsapp: e.target.value}))}
                 placeholder="Contoh: 081234567890"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-sm text-[#083358] focus:bg-white focus:border-[#0284C7] focus:outline-none"
               />
-              {errors.whatsapp && <p className="text-xs text-[#E53935] mt-1">{errors.whatsapp}</p>}
+              {errors.whatsapp && <p className="text-xs text-[#DC2626] mt-1">{errors.whatsapp}</p>}
             </div>
           </div>
 
           <div>
-            <label htmlFor="chk-address" className="block text-xs font-semibold text-[#102B46] mb-1.5">
-              Alamat Lengkap <span className="text-[#E53935]">*</span>
+            <label htmlFor="chk-address" className="block text-xs font-semibold text-[#083358] mb-1.5">
+              Alamat Lengkap <span className="text-[#DC2626]">*</span>
             </label>
             <textarea
               id="chk-address"
@@ -382,15 +382,15 @@ export function CheckoutPage({
               value={customer.address}
               onChange={(e) => setCustomer((prev) => ({...prev, address: e.target.value}))}
               placeholder="Nama jalan, nomor rumah, RT/RW, patokan lokasi"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none resize-none"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-sm text-[#083358] focus:bg-white focus:border-[#0284C7] focus:outline-none resize-none"
             />
-            {errors.address && <p className="text-xs text-[#E53935] mt-1">{errors.address}</p>}
+            {errors.address && <p className="text-xs text-[#DC2626] mt-1">{errors.address}</p>}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="chk-district" className="block text-xs font-semibold text-[#102B46] mb-1.5">
-                Kecamatan <span className="text-[#E53935]">*</span>
+              <label htmlFor="chk-district" className="block text-xs font-semibold text-[#083358] mb-1.5">
+                Kecamatan <span className="text-[#DC2626]">*</span>
               </label>
               <input
                 id="chk-district"
@@ -398,14 +398,14 @@ export function CheckoutPage({
                 value={customer.district}
                 onChange={(e) => setCustomer((prev) => ({...prev, district: e.target.value}))}
                 placeholder="Nama kecamatan"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-sm text-[#083358] focus:bg-white focus:border-[#0284C7] focus:outline-none"
               />
-              {errors.district && <p className="text-xs text-[#E53935] mt-1">{errors.district}</p>}
+              {errors.district && <p className="text-xs text-[#DC2626] mt-1">{errors.district}</p>}
             </div>
 
             <div>
-              <label htmlFor="chk-city" className="block text-xs font-semibold text-[#102B46] mb-1.5">
-                Kota / Kabupaten <span className="text-[#E53935]">*</span>
+              <label htmlFor="chk-city" className="block text-xs font-semibold text-[#083358] mb-1.5">
+                Kota / Kabupaten <span className="text-[#DC2626]">*</span>
               </label>
               <input
                 id="chk-city"
@@ -413,19 +413,19 @@ export function CheckoutPage({
                 value={customer.city}
                 onChange={(e) => setCustomer((prev) => ({...prev, city: e.target.value}))}
                 placeholder="Nama kota / kabupaten"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-sm text-[#083358] focus:bg-white focus:border-[#0284C7] focus:outline-none"
               />
-              {errors.city && <p className="text-xs text-[#E53935] mt-1">{errors.city}</p>}
+              {errors.city && <p className="text-xs text-[#DC2626] mt-1">{errors.city}</p>}
             </div>
           </div>
 
           {/* Shipping method */}
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-[#102B46]">
+              <p className="text-xs font-semibold text-[#083358]">
                 Metode Pengambilan / Pengiriman
               </p>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1B4A78]">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0284C7]">
                 <Truck className="w-3.5 h-3.5" />
                 <span>Tersedia 4 kurir instan</span>
               </span>
@@ -444,8 +444,8 @@ export function CheckoutPage({
                       key={courier.id}
                       className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                         selected
-                          ? `${courier.accentBorder} bg-[#F4F7FB] shadow-xs`
-                          : 'border-slate-200 hover:border-slate-300 bg-white'
+                          ? `${courier.accentBorder} bg-[#EFF8FF] shadow-xs`
+                          : 'border-[#CBE6F7] hover:border-[#7DD3FC] bg-white'
                       }`}
                     >
                       <input
@@ -456,7 +456,7 @@ export function CheckoutPage({
                         onChange={() =>
                           setCustomer((prev) => ({...prev, shippingMethod: courier.id}))
                         }
-                        className="mt-1.5 accent-[#102B46]"
+                        className="mt-1.5 accent-[#0284C7]"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
@@ -465,7 +465,7 @@ export function CheckoutPage({
                           >
                             {courier.badgeText}
                           </span>
-                          <span className="text-sm font-bold text-[#102B46] truncate">
+                          <span className="text-sm font-bold text-[#083358] truncate">
                             {courier.name}
                           </span>
                         </div>
@@ -479,7 +479,7 @@ export function CheckoutPage({
               </div>
 
               {selectedInstantCourier && (
-                <div className="mt-3 rounded-xl border border-slate-200 bg-[#F4F7FB] p-3.5 space-y-2.5">
+                <div className="mt-3 rounded-xl border border-[#BAE6FD] bg-[#EFF8FF] p-3.5 space-y-2.5">
                   <p className="text-xs text-slate-700 leading-relaxed">
                     <strong>{selectedInstantCourier.name}:</strong> {selectedInstantCourier.description}{' '}
                     Pemesanan dan tarif ongkir mengikuti jarak pada aplikasi kurir (tidak dipotong otomatis di website). Anda bisa langsung membuka aplikasi kurir atau konfirmasi titik pickup bersama admin via WhatsApp.
@@ -510,7 +510,7 @@ export function CheckoutPage({
                     <button
                       type="button"
                       onClick={() => handleCopyCourierSummary({customer, items})}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#102B46] text-xs font-semibold hover:bg-slate-50 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#BAE6FD] text-[#083358] text-xs font-semibold hover:bg-[#E0F2FE] transition-colors"
                     >
                       {copiedCourier ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedCourier ? 'Detail Disalin' : 'Salin Detail untuk Kurir'}</span>
@@ -534,8 +534,8 @@ export function CheckoutPage({
                       key={method}
                       className={`flex items-center justify-between gap-3 p-3.5 rounded-lg border cursor-pointer transition-colors ${
                         selected
-                          ? 'border-[#102B46] bg-[#F4F7FB]'
-                          : 'border-slate-200 hover:border-slate-300'
+                          ? 'border-[#0284C7] bg-[#EFF8FF]'
+                          : 'border-[#CBE6F7] hover:border-[#7DD3FC]'
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -545,13 +545,13 @@ export function CheckoutPage({
                           value={method}
                           checked={selected}
                           onChange={() => setCustomer((prev) => ({...prev, shippingMethod: method}))}
-                          className="accent-[#102B46]"
+                          className="accent-[#0284C7]"
                         />
-                        <span className="text-sm font-medium text-[#102B46]">
+                        <span className="text-sm font-medium text-[#083358]">
                           {getShippingMethodLabel(method)}
                         </span>
                       </div>
-                      <span className="text-xs font-semibold text-slate-600 tabular-nums shrink-0">
+                      <span className="text-xs font-semibold text-[#0369A1] tabular-nums shrink-0">
                         {calc.fee === 0 ? 'Gratis' : formatRupiah(calc.fee)}
                       </span>
                     </label>
@@ -567,7 +567,7 @@ export function CheckoutPage({
           </div>
 
           <div>
-            <label htmlFor="chk-notes" className="block text-xs font-semibold text-[#102B46] mb-1.5">
+            <label htmlFor="chk-notes" className="block text-xs font-semibold text-[#083358] mb-1.5">
               Catatan Pesanan (Opsional)
             </label>
             <textarea
@@ -576,21 +576,21 @@ export function CheckoutPage({
               value={customer.notes}
               onChange={(e) => setCustomer((prev) => ({...prev, notes: e.target.value}))}
               placeholder="Contoh: Kirim sore setelah jam 17.00, minta tambahan ice gel bila ada"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none resize-none"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-sm text-[#083358] focus:bg-white focus:border-[#0284C7] focus:outline-none resize-none"
             />
           </div>
         </div>
 
         {/* Summary column */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 lg:sticky lg:top-24 space-y-5">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="font-display font-bold text-lg text-[#102B46]">
+        <div className="lg:col-span-5 bg-white rounded-xl border border-[#CBE6F7] p-5 sm:p-6 lg:sticky lg:top-24 space-y-5 shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#E0F2FE] pb-3">
+            <h2 className="font-display font-bold text-lg text-[#083358]">
               Ringkasan Pesanan
             </h2>
-            <span className="text-xs text-slate-500 tabular-nums">{totalQty} item</span>
+            <span className="text-xs text-[#0369A1] font-semibold tabular-nums">{totalQty} item</span>
           </div>
 
-          <ul className="divide-y divide-slate-100 max-h-72 overflow-y-auto pr-1">
+          <ul className="divide-y divide-[#E0F2FE] max-h-72 overflow-y-auto pr-1">
             {items.map((item) => (
               <li key={item.id} className="py-3 flex gap-3 items-center">
                 <ProductImage
@@ -600,28 +600,28 @@ export function CheckoutPage({
                   className="w-12 h-12 rounded-md shrink-0"
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#102B46] truncate">{item.name}</p>
+                  <p className="text-sm font-semibold text-[#083358] truncate">{item.name}</p>
                   <p className="text-xs text-slate-500 tabular-nums">
                     {item.quantity} × {formatRupiah(item.unitPrice)}
                   </p>
                 </div>
-                <span className="text-sm font-bold text-[#102B46] tabular-nums shrink-0">
+                <span className="text-sm font-bold text-[#083358] tabular-nums shrink-0">
                   {formatRupiah(item.unitPrice * item.quantity)}
                 </span>
               </li>
             ))}
           </ul>
 
-          <div className="space-y-2 pt-3 border-t border-slate-200 text-sm">
+          <div className="space-y-2 pt-3 border-t border-[#CBE6F7] text-sm">
             <div className="flex justify-between text-slate-600">
               <span>Subtotal</span>
-              <span className="tabular-nums font-medium text-[#102B46]">
+              <span className="tabular-nums font-medium text-[#083358]">
                 {formatRupiah(subtotal)}
               </span>
             </div>
             <div className="flex justify-between gap-2 text-slate-600">
               <span>Ongkos Kirim</span>
-              <span className="tabular-nums font-medium text-[#102B46] text-right">
+              <span className="tabular-nums font-medium text-[#083358] text-right">
                 {shipping.pendingConfirm
                   ? selectedInstantCourier
                     ? `Tarif aplikasi ${selectedInstantCourier.name}`
@@ -631,11 +631,11 @@ export function CheckoutPage({
                     : formatRupiah(shipping.fee)}
               </span>
             </div>
-            <div className="flex justify-between items-baseline pt-3 border-t border-slate-200 gap-2">
-              <span className="font-display font-bold text-base text-[#102B46]">
+            <div className="flex justify-between items-baseline pt-3 border-t border-[#CBE6F7] gap-2">
+              <span className="font-display font-bold text-base text-[#083358]">
                 {selectedInstantCourier ? 'Total Produk' : 'Total Pembayaran'}
               </span>
-              <span className="font-display font-extrabold text-xl text-[#E53935] tabular-nums">
+              <span className="font-display font-extrabold text-xl text-[#0284C7] tabular-nums">
                 {formatRupiah(total)}
               </span>
             </div>
@@ -643,7 +643,7 @@ export function CheckoutPage({
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#102B46] hover:bg-[#1B3D60] text-white text-sm font-bold tracking-wide transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#083358] hover:from-[#0EA5E9] hover:to-[#0C4A6E] text-white text-sm font-bold tracking-wide transition-all shadow-sm"
           >
             <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
             <span>CHECKOUT VIA WHATSAPP</span>

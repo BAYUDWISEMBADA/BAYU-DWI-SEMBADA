@@ -510,11 +510,11 @@ export function AdminDashboard({
   if (!unlocked) {
     return (
       <section className="max-w-md mx-auto px-4 py-14">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-          <div className="w-12 h-12 rounded-xl bg-[#102B46] text-white flex items-center justify-center mb-4">
+        <div className="bg-white rounded-2xl border border-[#CBE6F7] p-6 sm:p-8 shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-[#083358] text-white flex items-center justify-center mb-4">
             <Lock className="w-6 h-6" />
           </div>
-          <h1 className="font-display font-bold text-2xl text-[#102B46] mb-1">
+          <h1 className="font-display font-bold text-2xl text-[#083358] mb-1">
             Dashboard Admin
           </h1>
           <p className="text-xs text-slate-500 mb-5">
@@ -530,7 +530,7 @@ export function AdminDashboard({
 
           <form onSubmit={handleUnlock} className="space-y-4">
             <div>
-              <label htmlFor="admin-passcode" className="block text-xs font-semibold text-[#102B46] mb-1.5">
+              <label htmlFor="admin-passcode" className="block text-xs font-semibold text-[#083358] mb-1.5">
                 Kode Akses Lokal Demo
               </label>
               <input
@@ -539,7 +539,7 @@ export function AdminDashboard({
                 value={passcodeInput}
                 onChange={(e) => setPasscodeInput(e.target.value)}
                 placeholder="Masukkan kode akses demo"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm text-[#083358] focus:bg-white focus:border-[#083358] focus:outline-none"
               />
               <p className="text-[11px] text-slate-500 mt-1.5">
                 Kode demo default: <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded">rhadmin2026</code>
@@ -549,7 +549,7 @@ export function AdminDashboard({
 
             <button
               type="submit"
-              className="w-full py-3 rounded-lg bg-[#102B46] hover:bg-[#1B3D60] text-white text-sm font-bold transition-colors"
+              className="w-full py-3 rounded-lg bg-[#083358] hover:bg-[#0C4A6E] text-white text-sm font-bold transition-colors"
             >
               Buka Dashboard Admin Lokal
             </button>
@@ -557,7 +557,7 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={onExitAdmin}
-              className="w-full py-2 text-xs text-slate-500 hover:text-[#102B46]"
+              className="w-full py-2 text-xs text-slate-500 hover:text-[#083358]"
             >
               Kembali ke Toko
             </button>
@@ -578,12 +578,12 @@ export function AdminDashboard({
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
       {/* Top admin bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-[#CBE6F7]">
         <div>
-          <p className="text-xs font-semibold text-[#D97706] mb-0.5">
+          <p className="text-xs font-semibold text-[#0284C7] mb-0.5">
             Mode Pengelola Lokal (localStorage)
           </p>
-          <h1 className="font-display font-extrabold text-2xl text-[#102B46]">
+          <h1 className="font-display font-extrabold text-2xl text-[#083358]">
             Dashboard Admin · {settings.storeName}
           </h1>
         </div>
@@ -592,14 +592,14 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={onExitAdmin}
-            className="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#102B46] hover:bg-slate-50"
+            className="px-3.5 py-2 rounded-lg border border-[#CBE6F7] bg-white text-xs font-semibold text-[#083358] hover:bg-[#EFF8FF]"
           >
             Lihat Toko
           </button>
           <button
             type="button"
             onClick={() => setUnlocked(false)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#102B46] text-white text-xs font-semibold hover:bg-[#1B3D60]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#083358] text-white text-xs font-semibold hover:bg-[#0C4A6E]"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Kunci Panel</span>
@@ -624,8 +624,8 @@ export function AdminDashboard({
             onClick={() => setTab(t.id)}
             className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
               tab === t.id
-                ? 'bg-[#102B46] text-white'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                ? 'bg-[#083358] text-white'
+                : 'bg-white border border-[#CBE6F7] text-slate-700 hover:bg-[#EFF8FF]'
             }`}
           >
             {t.label}
@@ -637,38 +637,38 @@ export function AdminDashboard({
       {tab === 'overview' && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
+            <div className="bg-white rounded-xl border border-[#CBE6F7] p-5">
               <p className="text-xs text-slate-500">Produk Aktif</p>
-              <p className="font-display font-extrabold text-2xl text-[#102B46] tabular-nums mt-1">
+              <p className="font-display font-extrabold text-2xl text-[#083358] tabular-nums mt-1">
                 {kpis.activeCount}
               </p>
               <p className="text-[11px] text-slate-400 mt-1">Dari {products.length} total produk</p>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
+            <div className="bg-white rounded-xl border border-[#CBE6F7] p-5">
               <p className="text-xs text-slate-500">Produk Sedang Promo</p>
-              <p className="font-display font-extrabold text-2xl text-[#E53935] tabular-nums mt-1">
+              <p className="font-display font-extrabold text-2xl text-[#0284C7] tabular-nums mt-1">
                 {kpis.promoCount}
               </p>
               <p className="text-[11px] text-slate-400 mt-1">{bundles.filter((b) => b.isActive).length} paket bundling aktif</p>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
+            <div className="bg-white rounded-xl border border-[#CBE6F7] p-5">
               <p className="text-xs text-slate-500">Draft Pesanan Lokal</p>
-              <p className="font-display font-extrabold text-2xl text-[#102B46] tabular-nums mt-1">
+              <p className="font-display font-extrabold text-2xl text-[#083358] tabular-nums mt-1">
                 {kpis.orderCount}
               </p>
               <p className="text-[11px] text-slate-400 mt-1">Dari checkout browser ini</p>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
+            <div className="bg-white rounded-xl border border-[#CBE6F7] p-5">
               <p className="text-xs text-slate-500">Total Nilai Pesanan Lokal</p>
-              <p className="font-display font-extrabold text-xl sm:text-2xl text-[#102B46] tabular-nums mt-1">
+              <p className="font-display font-extrabold text-xl sm:text-2xl text-[#083358] tabular-nums mt-1">
                 {formatRupiah(kpis.totalRevenue)}
               </p>
               <p className="text-[11px] text-slate-400 mt-1">Belum termasuk pesanan batal</p>
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 p-5">
-            <h2 className="font-display font-bold text-base text-[#102B46] mb-1">
+          <div className="bg-white rounded-xl border border-[#CBE6F7] p-5">
+            <h2 className="font-display font-bold text-base text-[#083358] mb-1">
               {kpis.hasRealOrderStats ? 'Produk Terlaris dari Pesanan Lokal' : 'Produk Unggulan (Tanda Terlaris)'}
             </h2>
             <p className="text-xs text-slate-500 mb-4">
@@ -679,7 +679,7 @@ export function AdminDashboard({
             <ul className="divide-y divide-slate-100">
               {kpis.topProducts.map((item, idx) => (
                 <li key={item.name} className="py-2.5 flex items-center justify-between text-sm">
-                  <span className="text-[#102B46] font-medium">
+                  <span className="text-[#083358] font-medium">
                     <span className="font-mono text-xs text-slate-400 mr-2">0{idx + 1}.</span>
                     {item.name}
                   </span>
@@ -699,9 +699,9 @@ export function AdminDashboard({
       {tab === 'products' && (
         <div className="space-y-4">
           <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700 leading-relaxed">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#102B46]" />
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#083358]" />
             <p>
-              <strong className="text-[#102B46]">Penyesuaian Harga Shopee:</strong> Website belum terhubung ke API resmi Shopee sehingga harga tidak tersinkron otomatis. Anda dapat langsung mengetik <strong>Harga Normal</strong>, <strong>Harga Promo</strong>, dan <strong>Stok</strong> di tabel bawah ini, atau gunakan tombol <strong>Ekspor / Impor CSV</strong> untuk memperbarui 50 produk sekaligus.
+              <strong className="text-[#083358]">Penyesuaian Harga Shopee:</strong> Website belum terhubung ke API resmi Shopee sehingga harga tidak tersinkron otomatis. Anda dapat langsung mengetik <strong>Harga Normal</strong>, <strong>Harga Promo</strong>, dan <strong>Stok</strong> di tabel bawah ini, atau gunakan tombol <strong>Ekspor / Impor CSV</strong> untuk memperbarui 50 produk sekaligus.
             </p>
           </div>
 
@@ -713,19 +713,19 @@ export function AdminDashboard({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari nama produk, merek, SKU..."
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-white border border-slate-200 text-sm text-[#102B46]"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-white border border-[#CBE6F7] text-sm text-[#083358]"
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#102B46] text-xs font-bold"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#CBE6F7] hover:bg-[#EFF8FF] text-[#083358] text-xs font-bold"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Ekspor CSV</span>
               </button>
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#102B46] hover:bg-[#1B3D60] text-white text-xs font-bold cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#083358] hover:bg-[#0C4A6E] text-white text-xs font-bold cursor-pointer">
                 <Upload className="w-3.5 h-3.5" />
                 <span>Impor CSV Harga</span>
                 <input
@@ -738,7 +738,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={openAddProduct}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#E53935] hover:bg-[#C62828] text-white text-xs font-bold"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#0EA5E9] hover:to-[#0284C7] text-white text-xs font-bold transition-all"
               >
                 <Plus className="w-4 h-4" />
                 <span>Tambah Produk</span>
@@ -752,9 +752,9 @@ export function AdminDashboard({
             </p>
           )}
 
-          <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+          <div className="bg-white rounded-xl border border-[#CBE6F7] overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm min-w-[820px]">
-              <thead className="bg-[#F4F6F8] text-slate-600 text-xs border-b border-slate-200">
+              <thead className="bg-[#EFF8FF] text-slate-600 text-xs border-b border-[#CBE6F7]">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Produk</th>
                   <th className="py-3 px-3 font-semibold">Kategori</th>
@@ -769,7 +769,7 @@ export function AdminDashboard({
                 {filteredProducts.map((p) => {
                   const catName = categories.find((c) => c.slug === p.categorySlug)?.name || p.categorySlug;
                   return (
-                    <tr key={p.id} className="hover:bg-slate-50/70">
+                    <tr key={p.id} className="hover:bg-[#EFF8FF]/70">
                       <td className="py-2.5 px-4">
                         <div className="flex items-center gap-3">
                           <ProductImage
@@ -779,7 +779,7 @@ export function AdminDashboard({
                             className="w-10 h-10 rounded-md shrink-0"
                           />
                           <div className="min-w-0">
-                            <p className="font-semibold text-[#102B46] truncate max-w-[220px]">
+                            <p className="font-semibold text-[#083358] truncate max-w-[220px]">
                               {p.name}
                             </p>
                             <p className="text-[11px] text-slate-500">
@@ -796,7 +796,7 @@ export function AdminDashboard({
                           aria-label={`Harga normal ${p.name}`}
                           value={p.price}
                           onChange={(e) => handleInlineProductUpdate(p.id, 'price', e.target.value)}
-                          className="w-28 px-2 py-1 rounded border border-slate-200 bg-[#F4F6F8] focus:bg-white focus:border-[#102B46] font-mono text-xs tabular-nums"
+                          className="w-28 px-2 py-1 rounded border border-[#CBE6F7] bg-[#EFF8FF] focus:bg-white focus:border-[#083358] font-mono text-xs tabular-nums"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -807,7 +807,7 @@ export function AdminDashboard({
                           placeholder="—"
                           value={p.promoPrice ?? ''}
                           onChange={(e) => handleInlineProductUpdate(p.id, 'promoPrice', e.target.value)}
-                          className="w-28 px-2 py-1 rounded border border-slate-200 bg-[#F4F6F8] focus:bg-white focus:border-[#E53935] text-[#E53935] font-mono text-xs tabular-nums"
+                          className="w-28 px-2 py-1 rounded border border-[#CBE6F7] bg-[#EFF8FF] focus:bg-white focus:border-[#0284C7] text-[#0284C7] font-mono text-xs tabular-nums"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -817,7 +817,7 @@ export function AdminDashboard({
                           aria-label={`Stok ${p.name}`}
                           value={p.stock}
                           onChange={(e) => handleInlineProductUpdate(p.id, 'stock', e.target.value)}
-                          className="w-16 px-2 py-1 rounded border border-slate-200 bg-[#F4F6F8] focus:bg-white focus:border-[#102B46] font-mono text-xs tabular-nums"
+                          className="w-16 px-2 py-1 rounded border border-[#CBE6F7] bg-[#EFF8FF] focus:bg-white focus:border-[#083358] font-mono text-xs tabular-nums"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -837,7 +837,7 @@ export function AdminDashboard({
                             type="button"
                             onClick={() => openEditProduct(p)}
                             aria-label={`Edit ${p.name}`}
-                            className="p-1.5 rounded hover:bg-slate-200/70 text-[#102B46]"
+                            className="p-1.5 rounded hover:bg-[#E0F2FE]/70 text-[#083358]"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -864,15 +864,15 @@ export function AdminDashboard({
       {tab === 'categories' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Categories */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <h2 className="font-display font-bold text-lg text-[#102B46]">Kelola Kategori</h2>
+          <div className="bg-white rounded-xl border border-[#CBE6F7] p-5 space-y-4">
+            <h2 className="font-display font-bold text-lg text-[#083358]">Kelola Kategori</h2>
             <ul className="divide-y divide-slate-100">
               {categories.map((c) => {
                 const count = products.filter((p) => p.categorySlug === c.slug).length;
                 return (
                   <li key={c.id} className="py-3 flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-semibold text-sm text-[#102B46]">
+                      <p className="font-semibold text-sm text-[#083358]">
                         {c.name}{' '}
                         <span className="text-xs font-normal text-slate-400 tabular-nums">
                           ({count} produk)
@@ -894,25 +894,25 @@ export function AdminDashboard({
               })}
             </ul>
 
-            <form onSubmit={handleAddCategory} className="pt-4 border-t border-slate-200 space-y-2.5">
-              <p className="text-xs font-semibold text-[#102B46]">Tambah Kategori Baru</p>
+            <form onSubmit={handleAddCategory} className="pt-4 border-t border-[#CBE6F7] space-y-2.5">
+              <p className="text-xs font-semibold text-[#083358]">Tambah Kategori Baru</p>
               <input
                 type="text"
                 value={newCatName}
                 onChange={(e) => setNewCatName(e.target.value)}
                 placeholder="Nama kategori (mis: Dimsum)"
-                className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
               />
               <input
                 type="text"
                 value={newCatDesc}
                 onChange={(e) => setNewCatDesc(e.target.value)}
                 placeholder="Deskripsi singkat kategori"
-                className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-[#102B46] text-white text-xs font-bold hover:bg-[#1B3D60]"
+                className="px-4 py-2 rounded-lg bg-[#083358] text-white text-xs font-bold hover:bg-[#0C4A6E]"
               >
                 Simpan Kategori
               </button>
@@ -920,14 +920,14 @@ export function AdminDashboard({
           </div>
 
           {/* Promo Bundles */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <h2 className="font-display font-bold text-lg text-[#102B46]">Harga Paket Bundling</h2>
+          <div className="bg-white rounded-xl border border-[#CBE6F7] p-5 space-y-4">
+            <h2 className="font-display font-bold text-lg text-[#083358]">Harga Paket Bundling</h2>
             <ul className="divide-y divide-slate-100">
               {bundles.map((b) => (
                 <li key={b.id} className="py-3.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-sm text-[#102B46]">{b.name}</p>
+                      <p className="font-semibold text-sm text-[#083358]">{b.name}</p>
                       <p className="text-[11px] text-slate-500">
                         Normal: {formatRupiah(b.originalPrice)}
                       </p>
@@ -948,7 +948,7 @@ export function AdminDashboard({
                       type="number"
                       value={b.promoPrice}
                       onChange={(e) => handleUpdateBundlePrice(b.id, Number(e.target.value))}
-                      className="w-32 px-2.5 py-1.5 rounded-md bg-[#F4F6F8] border border-slate-200 text-xs font-mono tabular-nums"
+                      className="w-32 px-2.5 py-1.5 rounded-md bg-[#EFF8FF] border border-[#CBE6F7] text-xs font-mono tabular-nums"
                     />
                   </div>
                 </li>
@@ -960,10 +960,10 @@ export function AdminDashboard({
 
       {/* ORDERS TAB */}
       {tab === 'orders' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#CBE6F7] overflow-hidden">
           {orders.length === 0 ? (
             <div className="p-10 text-center">
-              <p className="font-display font-bold text-base text-[#102B46] mb-1">
+              <p className="font-display font-bold text-base text-[#083358] mb-1">
                 Belum ada draft pesanan tercatat
               </p>
               <p className="text-xs text-slate-500">
@@ -976,10 +976,10 @@ export function AdminDashboard({
                 <li key={order.id} className="p-5 space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="font-mono text-xs font-bold text-[#102B46]">
+                      <p className="font-mono text-xs font-bold text-[#083358]">
                         {order.orderCode} · {new Date(order.createdAt).toLocaleString('id-ID')}
                       </p>
-                      <p className="font-display font-bold text-base text-[#102B46] mt-0.5">
+                      <p className="font-display font-bold text-base text-[#083358] mt-0.5">
                         {order.customer.fullName} ({order.customer.whatsapp})
                       </p>
                       <p className="text-xs text-slate-500">
@@ -990,7 +990,7 @@ export function AdminDashboard({
                       <select
                         value={order.status}
                         onChange={(e) => handleUpdateOrderStatus(order.id, e.target.value as OrderStatus)}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#F4F6F8] border border-slate-200 text-xs font-semibold text-[#102B46]"
+                        className="px-2.5 py-1.5 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-xs font-semibold text-[#083358]"
                       >
                         <option value="Menunggu Konfirmasi WA">Menunggu Konfirmasi WA</option>
                         <option value="Dikonfirmasi">Dikonfirmasi</option>
@@ -1008,7 +1008,7 @@ export function AdminDashboard({
                     </div>
                   </div>
 
-                  <div className="bg-[#F4F6F8] rounded-lg p-3 text-xs text-slate-700 space-y-1">
+                  <div className="bg-[#EFF8FF] rounded-lg p-3 text-xs text-slate-700 space-y-1">
                     {order.items.map((item) => (
                       <div key={item.id} className="flex justify-between">
                         <span>
@@ -1019,7 +1019,7 @@ export function AdminDashboard({
                         </span>
                       </div>
                     ))}
-                    <div className="flex justify-between pt-2 border-t border-slate-200 font-bold text-[#102B46]">
+                    <div className="flex justify-between pt-2 border-t border-[#CBE6F7] font-bold text-[#083358]">
                       <span>Total ({order.shippingPendingConfirm ? 'Ongkir menunggu konfirmasi' : `Ongkir ${formatRupiah(order.shippingFee)}`})</span>
                       <span className="tabular-nums">{formatRupiah(order.total)}</span>
                     </div>
@@ -1032,7 +1032,7 @@ export function AdminDashboard({
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E53935] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0284C7] hover:text-[#083358] hover:underline"
                   >
                     <span>Hubungi Pelanggan via WhatsApp</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -1046,9 +1046,9 @@ export function AdminDashboard({
 
       {/* SETTINGS & LOGO TAB */}
       {tab === 'settings' && (
-        <form onSubmit={handleSaveSettingsSubmit} className="bg-white rounded-xl border border-slate-200 p-6 space-y-6 max-w-3xl">
+        <form onSubmit={handleSaveSettingsSubmit} className="bg-white rounded-xl border border-[#CBE6F7] p-6 space-y-6 max-w-3xl">
           <div>
-            <h2 className="font-display font-bold text-lg text-[#102B46] mb-1">
+            <h2 className="font-display font-bold text-lg text-[#083358] mb-1">
               Logo & Identitas Toko
             </h2>
             <p className="text-xs text-slate-500 mb-4">
@@ -1059,10 +1059,10 @@ export function AdminDashboard({
                 src={settingsDraft.logoUrl}
                 alt="Preview Logo"
                 referrerPolicy="no-referrer"
-                className="w-20 h-20 rounded-xl object-contain border border-slate-200 bg-black"
+                className="w-20 h-20 rounded-xl object-contain border border-[#CBE6F7] bg-black"
               />
               <div className="flex flex-wrap gap-2">
-                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#102B46] text-white text-xs font-bold cursor-pointer hover:bg-[#1B3D60]">
+                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#083358] text-white text-xs font-bold cursor-pointer hover:bg-[#0C4A6E]">
                   <ImagePlus className="w-4 h-4" />
                   <span>Unggah Logo Asli</span>
                   <input
@@ -1075,7 +1075,7 @@ export function AdminDashboard({
                 <button
                   type="button"
                   onClick={() => setSettingsDraft((prev) => ({...prev, logoUrl: ASSET_IMAGES.logo}))}
-                  className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="px-3.5 py-2 rounded-lg border border-[#CBE6F7] text-xs font-semibold text-slate-700 hover:bg-[#EFF8FF]"
                 >
                   Pakai Logo Default
                 </button>
@@ -1085,69 +1085,69 @@ export function AdminDashboard({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#102B46] mb-1">Nama Toko</label>
+              <label className="block text-xs font-semibold text-[#083358] mb-1">Nama Toko</label>
               <input
                 type="text"
                 value={settingsDraft.storeName}
                 onChange={(e) => setSettingsDraft((p) => ({...p, storeName: e.target.value}))}
-                className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#102B46] mb-1">Nomor WhatsApp</label>
+              <label className="block text-xs font-semibold text-[#083358] mb-1">Nomor WhatsApp</label>
               <input
                 type="text"
                 value={settingsDraft.whatsappNumber}
                 onChange={(e) => setSettingsDraft((p) => ({...p, whatsappNumber: e.target.value}))}
-                className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm font-mono"
+                className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#102B46] mb-1">Link Shopee Resmi</label>
+            <label className="block text-xs font-semibold text-[#083358] mb-1">Link Shopee Resmi</label>
             <input
               type="url"
               value={settingsDraft.shopeeUrl}
               onChange={(e) => setSettingsDraft((p) => ({...p, shopeeUrl: e.target.value}))}
-              className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#102B46] mb-1">Slogan</label>
+            <label className="block text-xs font-semibold text-[#083358] mb-1">Slogan</label>
             <input
               type="text"
               value={settingsDraft.slogan}
               onChange={(e) => setSettingsDraft((p) => ({...p, slogan: e.target.value}))}
-              className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#102B46] mb-1">Teks Banner Promo Atas</label>
+            <label className="block text-xs font-semibold text-[#083358] mb-1">Teks Banner Promo Atas</label>
             <input
               type="text"
               value={settingsDraft.announcementText}
               onChange={(e) => setSettingsDraft((p) => ({...p, announcementText: e.target.value}))}
-              className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#102B46] mb-1">Ongkir Kurir Lokal (Rp)</label>
+              <label className="block text-xs font-semibold text-[#083358] mb-1">Ongkir Kurir Lokal (Rp)</label>
               <input
                 type="number"
                 value={settingsDraft.localCourierFee}
                 onChange={(e) =>
                   setSettingsDraft((p) => ({...p, localCourierFee: Math.max(0, Number(e.target.value))}))
                 }
-                className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm font-mono tabular-nums"
+                className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#102B46] mb-1">Batas Gratis Ongkir Lokal (Rp)</label>
+              <label className="block text-xs font-semibold text-[#083358] mb-1">Batas Gratis Ongkir Lokal (Rp)</label>
               <input
                 type="number"
                 value={settingsDraft.freeShippingThreshold}
@@ -1157,13 +1157,13 @@ export function AdminDashboard({
                     freeShippingThreshold: Math.max(0, Number(e.target.value)),
                   }))
                 }
-                className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm font-mono tabular-nums"
+                className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono tabular-nums"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#102B46] mb-1">
+            <label className="block text-xs font-semibold text-[#083358] mb-1">
               Ganti Kode Akses Demo Lokal (Opsional)
             </label>
             <input
@@ -1171,7 +1171,7 @@ export function AdminDashboard({
               value={newPasscode}
               onChange={(e) => setNewPasscode(e.target.value)}
               placeholder="Minimal 4 karakter (kosongkan jika tidak ingin ubah)"
-              className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm max-w-xs"
+              className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm max-w-xs"
             />
           </div>
 
@@ -1179,10 +1179,10 @@ export function AdminDashboard({
             <p className="text-xs font-semibold text-emerald-700">{settingsMsg}</p>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#CBE6F7]">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#102B46] hover:bg-[#1B3D60] text-white text-sm font-bold"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#083358] hover:bg-[#0C4A6E] text-white text-sm font-bold"
             >
               <Save className="w-4 h-4" />
               <span>Simpan Pengaturan</span>
@@ -1195,7 +1195,7 @@ export function AdminDashboard({
                 setSettingsDraft(storeRepository.getSettings());
                 setSettingsMsg('Data katalog berhasil dikembalikan ke 50 produk bawaan.');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:text-[#E53935] hover:border-[#E53935]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#CBE6F7] text-xs font-semibold text-slate-600 hover:text-[#E53935] hover:border-[#E53935]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset ke 50 Produk Awal</span>
@@ -1207,7 +1207,7 @@ export function AdminDashboard({
       {/* Product Add/Edit Modal */}
       {showProductForm && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1F33]/65 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#062240]/65 backdrop-blur-xs"
           onClick={() => setShowProductForm(false)}
           role="dialog"
           aria-modal="true"
@@ -1216,8 +1216,8 @@ export function AdminDashboard({
             className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto animate-panel-enter"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 bg-white px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-              <h2 className="font-display font-bold text-lg text-[#102B46]">
+            <div className="sticky top-0 bg-white px-5 py-4 border-b border-[#CBE6F7] flex items-center justify-between">
+              <h2 className="font-display font-bold text-lg text-[#083358]">
                 {editingId ? 'Edit Produk' : 'Tambah Produk Baru'}
               </h2>
               <button
@@ -1232,7 +1232,7 @@ export function AdminDashboard({
             <form onSubmit={handleSaveProductForm} className="p-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B46] mb-1">
+                  <label className="block text-xs font-semibold text-[#083358] mb-1">
                     Nama Produk *
                   </label>
                   <input
@@ -1240,27 +1240,27 @@ export function AdminDashboard({
                     required
                     value={productForm.name}
                     onChange={(e) => setProductForm((f) => ({...f, name: e.target.value}))}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B46] mb-1">Merek</label>
+                  <label className="block text-xs font-semibold text-[#083358] mb-1">Merek</label>
                   <input
                     type="text"
                     value={productForm.brand}
                     onChange={(e) => setProductForm((f) => ({...f, brand: e.target.value}))}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B46] mb-1">Kategori</label>
+                  <label className="block text-xs font-semibold text-[#083358] mb-1">Kategori</label>
                   <select
                     value={productForm.categorySlug}
                     onChange={(e) => setProductForm((f) => ({...f, categorySlug: e.target.value}))}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.slug}>
@@ -1270,7 +1270,7 @@ export function AdminDashboard({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B46] mb-1">
+                  <label className="block text-xs font-semibold text-[#083358] mb-1">
                     Berat / Ukuran Kemasan
                   </label>
                   <input
@@ -1278,24 +1278,24 @@ export function AdminDashboard({
                     value={productForm.weight}
                     onChange={(e) => setProductForm((f) => ({...f, weight: e.target.value}))}
                     placeholder="Contoh: 500 g atau Isi 12 pcs"
-                    className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B46] mb-1">Harga (Rp)</label>
+                  <label className="block text-xs font-semibold text-[#083358] mb-1">Harga (Rp)</label>
                   <input
                     type="number"
                     min={0}
                     value={productForm.price}
                     onChange={(e) => setProductForm((f) => ({...f, price: Number(e.target.value)}))}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm font-mono tabular-nums"
+                    className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B46] mb-1">
+                  <label className="block text-xs font-semibold text-[#083358] mb-1">
                     Harga Promo (Rp)
                   </label>
                   <input
@@ -1304,41 +1304,41 @@ export function AdminDashboard({
                     value={productForm.promoPrice}
                     onChange={(e) => setProductForm((f) => ({...f, promoPrice: e.target.value}))}
                     placeholder="Opsional"
-                    className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm font-mono tabular-nums"
+                    className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B46] mb-1">Stok</label>
+                  <label className="block text-xs font-semibold text-[#083358] mb-1">Stok</label>
                   <input
                     type="number"
                     min={0}
                     value={productForm.stock}
                     onChange={(e) => setProductForm((f) => ({...f, stock: Number(e.target.value)}))}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm font-mono tabular-nums"
+                    className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm font-mono tabular-nums"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#102B46] mb-1">Deskripsi</label>
+                <label className="block text-xs font-semibold text-[#083358] mb-1">Deskripsi</label>
                 <textarea
                   rows={2}
                   value={productForm.description}
                   onChange={(e) => setProductForm((f) => ({...f, description: e.target.value}))}
-                  className="w-full px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-sm"
+                  className="w-full px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#CBE6F7] text-sm"
                 />
               </div>
 
               {/* Image upload or preset */}
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-[#102B46]">Foto Produk</p>
+                <p className="text-xs font-semibold text-[#083358]">Foto Produk</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <ProductImage
                     src={productForm.imageUrl}
                     alt="Preview"
-                    className="w-16 h-16 rounded-lg border border-slate-200"
+                    className="w-16 h-16 rounded-lg border border-[#CBE6F7]"
                   />
-                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#102B46] text-white text-xs font-bold cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#083358] text-white text-xs font-bold cursor-pointer">
                     <ImagePlus className="w-3.5 h-3.5" />
                     <span>Upload Gambar</span>
                     <input
@@ -1350,9 +1350,19 @@ export function AdminDashboard({
                   </label>
                   <div className="flex gap-1.5 flex-wrap">
                     {[
+                      {label: 'Nugget Champ', url: ASSET_IMAGES.nuggetChamp},
+                      {label: 'Nugget Fiesta', url: ASSET_IMAGES.nuggetFiesta},
+                      {label: 'Nugget So Good', url: ASSET_IMAGES.nuggetSoGood},
+                      {label: 'Nugget Belfoods', url: ASSET_IMAGES.nuggetBelfoods},
+                      {label: 'Nugget Kanzler', url: ASSET_IMAGES.nuggetKanzler},
                       {label: 'Nugget Klasik', url: ASSET_IMAGES.nugget},
                       {label: 'Nugget Crispy', url: ASSET_IMAGES.nuggetCrispy},
                       {label: 'Dino/Stick/Tempura', url: ASSET_IMAGES.nuggetDinoStick},
+                      {label: 'Sosis Kanzler', url: ASSET_IMAGES.sosisKanzler},
+                      {label: 'Sosis Kimbo', url: ASSET_IMAGES.sosisKimbo},
+                      {label: 'Sosis Champ', url: ASSET_IMAGES.sosisChamp},
+                      {label: 'Sosis Fiesta', url: ASSET_IMAGES.sosisFiesta},
+                      {label: 'Sosis Belfoods', url: ASSET_IMAGES.sosisBelfoods},
                       {label: 'Sosis Keju', url: ASSET_IMAGES.sosis},
                       {label: 'Sosis Bakar/Cocktail', url: ASSET_IMAGES.sosisBakarJumbo},
                       {label: 'French Fries', url: ASSET_IMAGES.kentang},
@@ -1366,7 +1376,7 @@ export function AdminDashboard({
                         key={preset.label}
                         type="button"
                         onClick={() => setProductForm((f) => ({...f, imageUrl: preset.url}))}
-                        className="px-2.5 py-1 rounded bg-[#F4F6F8] text-[11px] font-medium text-[#102B46] hover:bg-slate-200"
+                        className="px-2.5 py-1 rounded bg-[#EFF8FF] text-[11px] font-medium text-[#083358] hover:bg-[#E0F2FE]"
                       >
                         {preset.label}
                       </button>
@@ -1375,13 +1385,13 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-5 pt-1 text-xs font-medium text-[#102B46]">
+              <div className="flex flex-wrap gap-5 pt-1 text-xs font-medium text-[#083358]">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={productForm.isActive}
                     onChange={(e) => setProductForm((f) => ({...f, isActive: e.target.checked}))}
-                    className="accent-[#102B46]"
+                    className="accent-[#083358]"
                   />
                   <span>Tampilkan di Toko</span>
                 </label>
@@ -1392,7 +1402,7 @@ export function AdminDashboard({
                     onChange={(e) =>
                       setProductForm((f) => ({...f, isBestseller: e.target.checked}))
                     }
-                    className="accent-[#102B46]"
+                    className="accent-[#083358]"
                   />
                   <span>Tandai Terlaris</span>
                 </label>
@@ -1401,7 +1411,7 @@ export function AdminDashboard({
                     type="checkbox"
                     checked={productForm.isNew}
                     onChange={(e) => setProductForm((f) => ({...f, isNew: e.target.checked}))}
-                    className="accent-[#102B46]"
+                    className="accent-[#083358]"
                   />
                   <span>Tandai Terbaru</span>
                 </label>
@@ -1413,13 +1423,13 @@ export function AdminDashboard({
                 <button
                   type="button"
                   onClick={() => setShowProductForm(false)}
-                  className="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600"
+                  className="px-4 py-2 rounded-lg border border-[#CBE6F7] text-xs font-semibold text-slate-600"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#E53935] hover:bg-[#C62828] text-white text-xs font-bold"
+                  className="px-5 py-2 rounded-lg bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#0EA5E9] hover:to-[#0284C7] text-white text-xs font-bold transition-all"
                 >
                   {editingId ? 'Simpan Perubahan' : 'Tambahkan Produk'}
                 </button>

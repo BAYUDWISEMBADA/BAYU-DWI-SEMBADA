@@ -5,22 +5,25 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy: #102b46;
-  --color-navy-deep: #08182a;
-  --color-navy-soft: #1b4a78;
-  --color-brand-red: #e53935;
-  --color-brand-red-dark: #c62828;
-  --color-brand-amber: #f59e0b;
-  --color-brand-amber-dark: #d97706;
-  --color-surface: #f4f7fb;
+  --color-navy: #083358;
+  --color-navy-deep: #062540;
+  --color-navy-soft: #0284c7;
+  --color-frost-sky: #0ea5e9;
+  --color-frost-ice: #38bdf8;
+  --color-frost-mist: #e0f2fe;
+  --color-brand-red: #0284c7;
+  --color-brand-red-dark: #0369a1;
+  --color-brand-amber: #38bdf8;
+  --color-brand-amber-dark: #0284c7;
+  --color-surface: #eff8ff;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #f4f7fb;
-    color: #102b46;
+    background-color: #eff8ff;
+    color: #083358;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -40,40 +43,40 @@
   text-wrap: balance;
 }
 
-/* Vibrant multi-layered storefront backgrounds */
+/* Frozen Blue storefront backgrounds */
 .store-canvas-bg {
-  background-color: #f4f7fb;
+  background-color: #eff8ff;
   background-image:
-    radial-gradient(circle at 8% 18%, rgba(245, 158, 11, 0.08), transparent 34%),
-    radial-gradient(circle at 92% 40%, rgba(27, 74, 120, 0.08), transparent 36%),
-    radial-gradient(circle at 14% 78%, rgba(229, 57, 53, 0.06), transparent 32%);
+    radial-gradient(circle at 8% 14%, rgba(56, 189, 248, 0.16), transparent 36%),
+    radial-gradient(circle at 92% 38%, rgba(14, 165, 233, 0.14), transparent 38%),
+    radial-gradient(circle at 16% 80%, rgba(125, 211, 252, 0.2), transparent 36%);
 }
 
 .hero-vibrant-bg {
-  background-color: #0b223b;
+  background-color: #062c4f;
   background-image:
-    radial-gradient(ellipse 68% 62% at 14% 26%, rgba(245, 158, 11, 0.28), transparent 60%),
-    radial-gradient(ellipse 56% 58% at 48% 82%, rgba(229, 57, 53, 0.24), transparent 62%),
-    radial-gradient(ellipse 60% 70% at 88% 18%, rgba(30, 96, 165, 0.48), transparent 62%),
-    linear-gradient(125deg, #091d34 0%, #12365e 46%, #193b63 72%, #1d2240 100%);
+    radial-gradient(ellipse 68% 62% at 14% 24%, rgba(56, 189, 248, 0.42), transparent 60%),
+    radial-gradient(ellipse 56% 58% at 50% 84%, rgba(14, 165, 233, 0.34), transparent 62%),
+    radial-gradient(ellipse 62% 72% at 88% 16%, rgba(125, 211, 252, 0.32), transparent 62%),
+    linear-gradient(128deg, #062240 0%, #093a66 42%, #0369a1 76%, #0c4a6e 100%);
   background-size: 130% 130%;
   animation: heroGradientShift 14s ease-in-out infinite;
 }
 
 .promo-vibrant-bg {
-  background-color: #0f2947;
+  background-color: #07335c;
   background-image:
-    radial-gradient(circle at 12% 20%, rgba(245, 158, 11, 0.3), transparent 50%),
-    radial-gradient(circle at 84% 76%, rgba(229, 57, 53, 0.32), transparent 55%),
-    linear-gradient(125deg, #0b223b 0%, #15406f 52%, #242142 100%);
+    radial-gradient(circle at 10% 18%, rgba(125, 211, 252, 0.36), transparent 50%),
+    radial-gradient(circle at 86% 78%, rgba(14, 165, 233, 0.42), transparent 56%),
+    linear-gradient(125deg, #062544 0%, #0c4a6e 48%, #0284c7 100%);
 }
 
 .brand-accent-bar {
-  background-image: linear-gradient(90deg, #e53935 0%, #f59e0b 50%, #1e60a5 100%);
+  background-image: linear-gradient(90deg, #0284c7 0%, #38bdf8 35%, #bae6fd 55%, #0ea5e9 80%, #0369a1 100%);
 }
 
 .announcement-vibrant-bg {
-  background-image: linear-gradient(90deg, #0c233d 0%, #193f6e 48%, #9b2226 100%);
+  background-image: linear-gradient(90deg, #062c4f 0%, #0284c7 50%, #0369a1 100%);
 }
 
 /* Smooth fade-in for drawer/modals */
@@ -108,14 +111,14 @@
   }
 }
 
-/* Breathing warm golden-red halo behind logo */
+/* Breathing icy cyan-sapphire halo behind logo */
 @keyframes logoGlowPulse {
   0%, 100% {
-    opacity: 0.58;
+    opacity: 0.62;
     transform: scale(0.96);
   }
   50% {
-    opacity: 0.95;
+    opacity: 0.98;
     transform: scale(1.1);
   }
 }
@@ -137,11 +140,11 @@
     opacity: 0;
   }
   70% {
-    opacity: 0.42;
+    opacity: 0.45;
   }
   88% {
     transform: translateX(170%) skewX(-22deg);
-    opacity: 0.08;
+    opacity: 0.1;
   }
   100% {
     transform: translateX(170%) skewX(-22deg);
@@ -153,20 +156,20 @@
 @keyframes watermarkDrift {
   0%, 100% {
     transform: translate(-50%, -50%) scale(1) rotate(-3deg);
-    opacity: 0.13;
+    opacity: 0.15;
   }
   50% {
     transform: translate(-50%, calc(-50% - 14px)) scale(1.045) rotate(1deg);
-    opacity: 0.2;
+    opacity: 0.23;
   }
 }
 
 @keyframes headerLogoBreath {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.22), 0 4px 10px -2px rgba(16, 43, 70, 0.25);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.28), 0 4px 10px -2px rgba(3, 105, 161, 0.28);
   }
   50% {
-    box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.48), 0 6px 14px -2px rgba(229, 57, 53, 0.28);
+    box-shadow: 0 0 14px 2px rgba(56, 189, 248, 0.6), 0 6px 14px -2px rgba(14, 165, 233, 0.35);
   }
 }
 
@@ -211,7 +214,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.5) 50%,
+    rgba(224, 242, 254, 0.58) 50%,
     transparent 100%
   );
   animation: logoSheenSweep 5.2s ease-in-out infinite;

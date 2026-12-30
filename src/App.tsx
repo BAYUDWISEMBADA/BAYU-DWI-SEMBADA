@@ -228,7 +228,7 @@ export default function App() {
   const activeProductCount = products.filter((p) => p.isActive).length;
 
   return (
-    <div className="min-h-screen flex flex-col store-canvas-bg text-[#102B46]">
+    <div className="min-h-screen flex flex-col store-canvas-bg text-[#083358]">
       <Header
         currentPage={currentPage}
         onNavigate={navigate}
@@ -405,11 +405,11 @@ export default function App() {
       {/* Toast notification */}
       {toast && (
         <div
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#102B46] text-white text-xs sm:text-sm font-semibold shadow-lg animate-panel-enter whitespace-nowrap"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#062C4F] border border-[#38BDF8]/40 text-white text-xs sm:text-sm font-semibold shadow-lg animate-panel-enter whitespace-nowrap"
           role="status"
           aria-live="polite"
         >
-          <Check className="w-4 h-4 text-[#F59E0B]" />
+          <Check className="w-4 h-4 text-[#7DD3FC]" />
           <span>{toast}</span>
         </div>
       )}

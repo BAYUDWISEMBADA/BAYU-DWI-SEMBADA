@@ -106,40 +106,40 @@ export function CatalogSection({
     <section id="katalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p className="text-xs font-semibold text-[#E53935] mb-1">
+          <p className="text-xs font-bold text-[#0284C7] mb-1">
             Pilihan Terbaik untuk Keluarga & Usaha
           </p>
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#102B46] text-balance">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#083358] text-balance">
             {title}
           </h2>
-          <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">{subtitle}</p>
+          <p className="text-sm text-[#0C4A6E]/80 mt-1.5 max-w-2xl">{subtitle}</p>
         </div>
-        <p className="text-xs text-slate-500 tabular-nums shrink-0">
-          Menampilkan <strong className="text-[#102B46]">{filteredProducts.length}</strong> dari{' '}
+        <p className="text-xs text-[#0C4A6E]/75 tabular-nums shrink-0">
+          Menampilkan <strong className="text-[#083358]">{filteredProducts.length}</strong> dari{' '}
           {activeProducts.length} produk
         </p>
       </div>
 
       {/* Search and filter toolbar */}
-      <div className="bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/90 shadow-sm p-4 mb-6 space-y-4">
+      <div className="bg-white/95 backdrop-blur-sm rounded-xl border border-[#BAE6FD] shadow-sm p-4 mb-6 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           {/* Search input */}
           <div className="md:col-span-8 relative">
-            <Search className="w-4 h-4 text-[#1B4A78]/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#0284C7] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Cari nugget, sosis, kentang, donat, beef slice, merek (Kanzler, Champ...), atau harga..."
               aria-label="Cari produk frozen food"
-              className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-[#F4F7FB] border border-slate-200 text-sm text-[#102B46] placeholder:text-slate-400 focus:bg-white focus:border-[#1B4A78] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/25"
+              className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-sm text-[#083358] placeholder:text-[#0C4A6E]/50 focus:bg-white focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
                 aria-label="Hapus kata kunci pencarian"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#102B46]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0C4A6E]/60 hover:text-[#083358]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -148,12 +148,12 @@ export function CatalogSection({
 
           {/* Sort select */}
           <div className="md:col-span-4 relative flex items-center">
-            <SlidersHorizontal className="w-4 h-4 text-[#1B4A78]/80 absolute left-3.5 pointer-events-none" />
+            <SlidersHorizontal className="w-4 h-4 text-[#0284C7] absolute left-3.5 pointer-events-none" />
             <select
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as ProductSortOption)}
               aria-label="Urutkan atau filter produk"
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#F4F7FB] border border-slate-200 text-sm font-medium text-[#102B46] focus:bg-white focus:border-[#1B4A78] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/25"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-sm font-medium text-[#083358] focus:bg-white focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30"
             >
               {sortOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -177,8 +177,8 @@ export function CatalogSection({
             onClick={() => onSelectCategory('all')}
             className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
               selectedCategory === 'all'
-                ? 'bg-gradient-to-r from-[#102B46] via-[#1B4A78] to-[#102B46] text-white shadow-sm'
-                : 'bg-[#F4F7FB] text-slate-700 hover:bg-[#FEF3C7]/70 hover:text-[#102B46]'
+                ? 'bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white shadow-sm'
+                : 'bg-[#E0F2FE]/80 text-[#083358] hover:bg-[#BAE6FD]/80'
             }`}
           >
             Semua ({activeProducts.length})
@@ -194,8 +194,8 @@ export function CatalogSection({
                 onClick={() => onSelectCategory(cat.slug)}
                 className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
                   active
-                    ? 'bg-gradient-to-r from-[#102B46] via-[#1B4A78] to-[#102B46] text-white shadow-sm'
-                    : 'bg-[#F4F7FB] text-slate-700 hover:bg-[#FEF3C7]/70 hover:text-[#102B46]'
+                    ? 'bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white shadow-sm'
+                    : 'bg-[#E0F2FE]/80 text-[#083358] hover:bg-[#BAE6FD]/80'
                 }`}
               >
                 {cat.name} ({countByCategory(cat.slug)})
@@ -220,11 +220,11 @@ export function CatalogSection({
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
-          <p className="font-display font-bold text-lg text-[#102B46] mb-1">
+        <div className="bg-white rounded-xl border border-[#BAE6FD] p-10 text-center">
+          <p className="font-display font-bold text-lg text-[#083358] mb-1">
             Produk tidak ditemukan
           </p>
-          <p className="text-sm text-slate-500 mb-5">
+          <p className="text-sm text-[#0C4A6E]/75 mb-5">
             Tidak ada produk yang cocok dengan pencarian atau filter Anda saat ini.
           </p>
           <button
@@ -234,7 +234,7 @@ export function CatalogSection({
               onSelectCategory('all');
               onSortChange('all');
             }}
-            className="px-5 py-2.5 rounded-lg bg-[#102B46] text-white text-sm font-semibold hover:bg-[#1B3D60] transition-colors"
+            className="px-5 py-2.5 rounded-lg bg-[#0284C7] text-white text-sm font-semibold hover:bg-[#0369A1] transition-colors"
           >
             Tampilkan Semua Produk
           </button>

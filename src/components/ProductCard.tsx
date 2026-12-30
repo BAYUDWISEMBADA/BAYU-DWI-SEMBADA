@@ -29,12 +29,12 @@ export function ProductCard({
   const isOutOfStock = product.stock <= 0;
 
   return (
-    <article className="group bg-white rounded-xl overflow-hidden flex flex-col border border-slate-200/90 shadow-xs hover:border-[#F59E0B]/70 hover:shadow-[0_12px_28px_-10px_rgba(16,43,70,0.22)] hover:-translate-y-1 transition-all duration-200">
+    <article className="group bg-white rounded-xl overflow-hidden flex flex-col border border-[#CBE6F7] shadow-xs hover:border-[#38BDF8] hover:shadow-[0_12px_28px_-10px_rgba(2,132,199,0.28)] hover:-translate-y-1 transition-all duration-200">
       {/* Product image */}
       <button
         type="button"
         onClick={() => onSelect(product)}
-        className="relative w-full aspect-[4/3] block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102B46]"
+        className="relative w-full aspect-square block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0284C7]"
         aria-label={`Lihat detail ${product.name}`}
       >
         <ProductImage
@@ -45,7 +45,7 @@ export function ProductCard({
           imgClassName="group-hover:scale-[1.04]"
         />
         {discount > 0 && (
-          <span className="absolute top-2.5 left-2.5 bg-gradient-to-r from-[#E53935] to-[#F59E0B] text-white text-[11px] font-bold px-2.5 py-0.5 rounded shadow-sm tabular-nums">
+          <span className="absolute top-2.5 left-2.5 bg-gradient-to-r from-[#0284C7] to-[#06B6D4] text-white text-[11px] font-bold px-2.5 py-0.5 rounded shadow-sm tabular-nums">
             Hemat {discount}%
           </span>
         )}
@@ -54,8 +54,8 @@ export function ProductCard({
       {/* Card content */}
       <div className="p-3 sm:p-4 flex flex-col flex-1">
         {/* Unboxed quiet metadata */}
-        <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-500 mb-1 truncate">
-          <span className="truncate font-medium text-[#1B4A78]">{categoryName}</span>
+        <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#0C4A6E]/70 mb-1 truncate">
+          <span className="truncate font-semibold text-[#0284C7]">{categoryName}</span>
           <span aria-hidden="true">·</span>
           <span className="shrink-0">{product.weight}</span>
         </div>
@@ -65,7 +65,7 @@ export function ProductCard({
           onClick={() => onSelect(product)}
           className="text-left focus-visible:outline-none"
         >
-          <h3 className="font-display font-semibold text-sm sm:text-base text-[#102B46] leading-snug line-clamp-2 group-hover:text-[#E53935] transition-colors">
+          <h3 className="font-display font-semibold text-sm sm:text-base text-[#083358] leading-snug line-clamp-2 group-hover:text-[#0284C7] transition-colors">
             {product.name}
           </h3>
         </button>
@@ -74,10 +74,10 @@ export function ProductCard({
           {product.description}
         </p>
 
-        <div className="mt-auto pt-2 border-t border-slate-100">
+        <div className="mt-auto pt-2 border-t border-[#E0F2FE]">
           {/* Price baseline */}
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-1">
-            <span className="font-display font-extrabold text-sm sm:text-base text-[#102B46] tabular-nums">
+            <span className="font-display font-extrabold text-sm sm:text-base text-[#083358] tabular-nums">
               {formatRupiah(effectivePrice)}
             </span>
             {discount > 0 && (
@@ -91,7 +91,7 @@ export function ProductCard({
           <p
             className={`text-[11px] font-medium mb-3 ${
               stockStatus.tone === 'out'
-                ? 'text-[#E53935]'
+                ? 'text-[#DC2626]'
                 : stockStatus.tone === 'low'
                   ? 'text-[#B45309]'
                   : 'text-emerald-700'
@@ -107,7 +107,7 @@ export function ProductCard({
               type="button"
               disabled={isOutOfStock}
               onClick={() => onAddToCart(product)}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-gradient-to-r from-[#102B46] to-[#1B4A78] hover:from-[#163B5F] hover:to-[#245E96] text-white text-[11px] sm:text-xs font-semibold shadow-xs disabled:from-slate-200 disabled:to-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-all whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-gradient-to-r from-[#0369A1] to-[#0284C7] hover:from-[#075985] hover:to-[#0369A1] text-white text-[11px] sm:text-xs font-semibold shadow-xs disabled:from-slate-200 disabled:to-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-all whitespace-nowrap"
             >
               <ShoppingCart className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
               <span className="truncate">Tambah Keranjang</span>
@@ -116,7 +116,7 @@ export function ProductCard({
               type="button"
               disabled={isOutOfStock}
               onClick={() => onBuyNow(product)}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E53935] text-[#E53935] text-[11px] sm:text-xs font-semibold hover:bg-gradient-to-r hover:from-[#E53935] hover:to-[#F97316] hover:border-transparent hover:text-white disabled:border-slate-200 disabled:text-slate-400 disabled:hover:bg-none disabled:cursor-not-allowed transition-all whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#0284C7] text-[#0284C7] text-[11px] sm:text-xs font-semibold hover:bg-gradient-to-r hover:from-[#0284C7] hover:to-[#06B6D4] hover:border-transparent hover:text-white disabled:border-slate-200 disabled:text-slate-400 disabled:hover:bg-none disabled:cursor-not-allowed transition-all whitespace-nowrap"
             >
               <Zap className="w-3.5 h-3.5 shrink-0" />
               <span>Beli Sekarang</span>

@@ -17,7 +17,7 @@ const KEYS = {
   adminPin: 'rh_ff_admin_local_pin_v1',
 } as const;
 
-const CURRENT_PHOTO_VERSION = '2';
+const CURRENT_PHOTO_VERSION = '3';
 
 function readJson<T>(key: string, fallback: T): T {
   try {

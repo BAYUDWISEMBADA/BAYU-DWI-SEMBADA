@@ -16,19 +16,19 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
   );
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-[#08182A] via-[#0E2947] to-[#1D1B38] text-slate-200 mt-16">
+    <footer className="relative overflow-hidden bg-gradient-to-br from-[#062240] via-[#093A66] to-[#0C4A6E] text-sky-100 mt-16">
       <div className="brand-accent-bar h-1 w-full" />
 
       {/* Subtle background logo shadow watermark in footer */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute right-6 top-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] opacity-[0.08] z-0"
+        className="pointer-events-none select-none absolute right-6 top-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] opacity-[0.1] z-0"
       >
         <img
           src={settings.logoUrl}
           alt=""
           referrerPolicy="no-referrer"
-          className="w-full h-full object-contain mix-blend-screen blur-[1px]"
+          className="w-full h-full object-contain mix-blend-screen blur-[1px] drop-shadow-[0_0_40px_rgba(56,189,248,0.6)]"
         />
       </div>
 
@@ -36,7 +36,7 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
         {/* Brand column */}
         <div className="md:col-span-4 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-16 h-16 rounded-xl bg-black border border-[#F59E0B]/45 overflow-hidden shrink-0 animate-header-logo">
+            <div className="w-16 h-16 rounded-xl bg-black border border-[#7DD3FC]/55 overflow-hidden shrink-0 animate-header-logo">
               <img
                 src={settings.logoUrl}
                 alt={`Logo ${settings.storeName}`}
@@ -48,10 +48,10 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
               <p className="font-display font-extrabold text-lg text-white leading-tight">
                 {settings.storeName}
               </p>
-              <p className="text-xs text-[#FBBF24] font-medium">{settings.slogan}</p>
+              <p className="text-xs text-[#7DD3FC] font-medium">{settings.slogan}</p>
             </div>
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed max-w-sm">
+          <p className="text-xs text-sky-100/85 leading-relaxed max-w-sm">
             {settings.heroDescription}
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
@@ -59,7 +59,7 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-[#7DD3FC]/35 text-white text-xs font-bold transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               <span>WhatsApp</span>
@@ -85,7 +85,7 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('products', cat.slug)}
-                  className="hover:text-[#F59E0B] transition-colors"
+                  className="hover:text-[#7DD3FC] transition-colors"
                 >
                   {cat.name}
                 </button>
@@ -99,32 +99,32 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
           <h3 className="font-display font-bold text-sm text-white mb-3">Menu</h3>
           <ul className="space-y-2 text-xs">
             <li>
-              <button type="button" onClick={() => onNavigate('home')} className="hover:text-[#F59E0B]">
+              <button type="button" onClick={() => onNavigate('home')} className="hover:text-[#7DD3FC]">
                 Beranda
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => onNavigate('products')} className="hover:text-[#F59E0B]">
+              <button type="button" onClick={() => onNavigate('products')} className="hover:text-[#7DD3FC]">
                 Semua Produk
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => onNavigate('promo')} className="hover:text-[#F59E0B]">
+              <button type="button" onClick={() => onNavigate('promo')} className="hover:text-[#7DD3FC]">
                 Promo & Bundling
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => onNavigate('about')} className="hover:text-[#F59E0B]">
+              <button type="button" onClick={() => onNavigate('about')} className="hover:text-[#7DD3FC]">
                 Tentang Kami
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => onNavigate('guide')} className="hover:text-[#F59E0B]">
+              <button type="button" onClick={() => onNavigate('guide')} className="hover:text-[#7DD3FC]">
                 Cara Pemesanan
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => onNavigate('contact')} className="hover:text-[#F59E0B]">
+              <button type="button" onClick={() => onNavigate('contact')} className="hover:text-[#7DD3FC]">
                 Kontak
               </button>
             </li>
@@ -134,15 +134,15 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
         {/* Contact & Admin */}
         <div className="md:col-span-3">
           <h3 className="font-display font-bold text-sm text-white mb-3">Kontak Toko</h3>
-          <p className="text-xs text-slate-300 mb-1">WhatsApp: {settings.whatsappNumber}</p>
-          <p className="text-xs text-slate-400 mb-2">{settings.operatingHours}</p>
-          <p className="text-[11px] text-[#FDE68A]/90 mb-4 leading-relaxed">
+          <p className="text-xs text-sky-100 mb-1">WhatsApp: {settings.whatsappNumber}</p>
+          <p className="text-xs text-sky-200/80 mb-2">{settings.operatingHours}</p>
+          <p className="text-[11px] text-[#BAE6FD] mb-4 leading-relaxed">
             Kurir Instan: SPX Instant · Grab Instant · Gojek Instant · Lalamove
           </p>
           <button
             type="button"
             onClick={() => onNavigate('admin')}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-sky-200/75 hover:text-white transition-colors"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Dashboard Admin</span>
@@ -150,8 +150,8 @@ export function Footer({settings, categories, onNavigate}: FooterProps) {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+      <div className="border-t border-[#BAE6FD]/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-sky-200/75">
           <p>© {new Date().getFullYear()} {settings.storeName}. Hak cipta dilindungi.</p>
           <p>Pemesanan terkonfirmasi setelah balasan admin WhatsApp.</p>
         </div>

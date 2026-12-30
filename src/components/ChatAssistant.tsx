@@ -212,9 +212,9 @@ export function ChatAssistant({
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Buka RH Assistant"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#102B46] hover:bg-[#1B3D60] text-white shadow-lg transition-colors"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#083358] hover:from-[#0EA5E9] hover:to-[#0C4A6E] text-white border border-[#7DD3FC]/40 shadow-lg shadow-[#0284C7]/35 transition-all"
         >
-          <MessageCircle className="w-5 h-5 text-[#F59E0B]" />
+          <MessageCircle className="w-5 h-5 text-[#7DD3FC]" />
           <span className="font-display font-bold text-xs sm:text-sm whitespace-nowrap">
             RH Assistant
           </span>
@@ -224,14 +224,14 @@ export function ChatAssistant({
       {/* Chat panel */}
       {isOpen && (
         <div
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[min(560px,calc(100vh-5rem))] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-panel-enter"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[min(560px,calc(100vh-5rem))] bg-white rounded-2xl shadow-2xl shadow-[#083358]/25 border border-[#BAE6FD] flex flex-col overflow-hidden animate-panel-enter"
           role="dialog"
           aria-label="RH Assistant Customer Service"
         >
           {/* Header */}
-          <div className="bg-[#102B46] text-white px-4 py-3 flex items-center justify-between">
+          <div className="bg-gradient-to-r from-[#062C4F] via-[#083358] to-[#0369A1] text-white px-4 py-3 flex items-center justify-between border-b border-[#7DD3FC]/30">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-lg bg-black border border-white/20 overflow-hidden shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-black border border-[#7DD3FC]/50 overflow-hidden shrink-0 shadow-sm">
                 <img
                   src={settings.logoUrl}
                   alt="RH Assistant"
@@ -243,7 +243,7 @@ export function ChatAssistant({
                 <p className="font-display font-bold text-sm leading-tight truncate">
                   RH Assistant
                 </p>
-                <p className="text-[11px] text-slate-300 truncate">
+                <p className="text-[11px] text-[#BAE6FD] truncate">
                   Bantuan Produk & Pemesanan
                 </p>
               </div>
@@ -252,7 +252,7 @@ export function ChatAssistant({
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Tutup RH Assistant"
-              className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10"
+              className="p-1.5 rounded-lg text-[#BAE6FD] hover:text-white hover:bg-white/10"
             >
               <X className="w-4 h-4" />
             </button>
@@ -261,7 +261,7 @@ export function ChatAssistant({
           {/* Messages */}
           <div
             ref={scrollRef}
-            className="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 bg-[#F4F6F8] min-h-[220px]"
+            className="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 bg-[#EFF8FF] min-h-[220px]"
           >
             {messages.map((msg) => (
               <div
@@ -273,10 +273,10 @@ export function ChatAssistant({
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap ${
                     msg.role === 'user'
-                      ? 'bg-[#102B46] text-white rounded-br-sm'
+                      ? 'bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white rounded-br-sm shadow-xs'
                       : msg.isError
-                        ? 'bg-red-50 text-[#C62828] border border-red-200 rounded-bl-sm'
-                        : 'bg-white text-[#102B46] border border-slate-200 rounded-bl-sm'
+                        ? 'bg-red-50 text-[#DC2626] border border-red-200 rounded-bl-sm'
+                        : 'bg-white text-[#083358] border border-[#CBE6F7] rounded-bl-sm'
                   }`}
                 >
                   {msg.text}
@@ -290,7 +290,7 @@ export function ChatAssistant({
                         onNavigate('products');
                         setIsOpen(false);
                       }}
-                      className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-[#102B46] hover:bg-slate-50"
+                      className="px-2.5 py-1 rounded-md bg-white border border-[#BAE6FD] text-[11px] font-semibold text-[#083358] hover:bg-[#E0F2FE]"
                     >
                       Buka Katalog
                     </button>
@@ -300,7 +300,7 @@ export function ChatAssistant({
                         onNavigate('promo');
                         setIsOpen(false);
                       }}
-                      className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-[#102B46] hover:bg-slate-50"
+                      className="px-2.5 py-1 rounded-md bg-white border border-[#BAE6FD] text-[11px] font-semibold text-[#083358] hover:bg-[#E0F2FE]"
                     >
                       Lihat Promo
                     </button>
@@ -317,7 +317,7 @@ export function ChatAssistant({
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#102B46] hover:bg-[#1B3D60] text-white text-[11px] font-bold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#083358] hover:bg-[#0C4A6E] text-white text-[11px] font-bold"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                       <span>WhatsApp Admin</span>
@@ -329,7 +329,7 @@ export function ChatAssistant({
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2 text-xs text-slate-500">
+                <div className="bg-white border border-[#CBE6F7] rounded-2xl rounded-bl-sm px-3.5 py-2 text-xs text-[#0369A1]">
                   Mengetik jawaban...
                 </div>
               </div>
@@ -337,46 +337,46 @@ export function ChatAssistant({
           </div>
 
           {/* Quick prompts */}
-          <div className="px-3 py-2 border-t border-slate-200 bg-white flex gap-1.5 overflow-x-auto no-scrollbar">
+          <div className="px-3 py-2 border-t border-[#CBE6F7] bg-[#F5FBFF] flex gap-1.5 overflow-x-auto no-scrollbar">
             <button
               type="button"
               onClick={() => handleQuickAction('products')}
-              className="px-2.5 py-1.5 rounded-lg bg-[#F4F6F8] hover:bg-slate-200 text-[11px] font-semibold text-[#102B46] whitespace-nowrap shrink-0"
+              className="px-2.5 py-1.5 rounded-lg bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[11px] font-semibold text-[#083358] whitespace-nowrap shrink-0 transition-colors"
             >
               1. Lihat Produk
             </button>
             <button
               type="button"
               onClick={() => handleQuickAction('prices')}
-              className="px-2.5 py-1.5 rounded-lg bg-[#F4F6F8] hover:bg-slate-200 text-[11px] font-semibold text-[#102B46] whitespace-nowrap shrink-0"
+              className="px-2.5 py-1.5 rounded-lg bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[11px] font-semibold text-[#083358] whitespace-nowrap shrink-0 transition-colors"
             >
               2. Tanya Harga
             </button>
             <button
               type="button"
               onClick={() => handleQuickAction('promo')}
-              className="px-2.5 py-1.5 rounded-lg bg-[#F4F6F8] hover:bg-slate-200 text-[11px] font-semibold text-[#102B46] whitespace-nowrap shrink-0"
+              className="px-2.5 py-1.5 rounded-lg bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[11px] font-semibold text-[#083358] whitespace-nowrap shrink-0 transition-colors"
             >
               3. Promo Hari Ini
             </button>
             <button
               type="button"
               onClick={() => handleQuickAction('guide')}
-              className="px-2.5 py-1.5 rounded-lg bg-[#F4F6F8] hover:bg-slate-200 text-[11px] font-semibold text-[#102B46] whitespace-nowrap shrink-0"
+              className="px-2.5 py-1.5 rounded-lg bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[11px] font-semibold text-[#083358] whitespace-nowrap shrink-0 transition-colors"
             >
               4. Cara Pemesanan
             </button>
             <button
               type="button"
               onClick={() => handleQuickAction('admin')}
-              className="px-2.5 py-1.5 rounded-lg bg-[#F4F6F8] hover:bg-slate-200 text-[11px] font-semibold text-[#E53935] whitespace-nowrap shrink-0"
+              className="px-2.5 py-1.5 rounded-lg bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[11px] font-semibold text-[#0284C7] whitespace-nowrap shrink-0 transition-colors"
             >
               5. Hubungi Admin
             </button>
           </div>
 
           {/* Input */}
-          <form onSubmit={handleSend} className="p-2.5 border-t border-slate-200 bg-white flex gap-2">
+          <form onSubmit={handleSend} className="p-2.5 border-t border-[#CBE6F7] bg-white flex gap-2">
             <input
               type="text"
               value={input}
@@ -384,13 +384,13 @@ export function ChatAssistant({
               placeholder="Tulis pertanyaan produk atau harga..."
               aria-label="Tulis pesan untuk RH Assistant"
               maxLength={600}
-              className="flex-1 px-3 py-2 rounded-lg bg-[#F4F6F8] border border-slate-200 text-xs sm:text-sm text-[#102B46] focus:bg-white focus:border-[#102B46] focus:outline-none"
+              className="flex-1 px-3 py-2 rounded-lg bg-[#EFF8FF] border border-[#BAE6FD] text-xs sm:text-sm text-[#083358] focus:bg-white focus:border-[#0284C7] focus:outline-none"
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
               aria-label="Kirim pesan"
-              className="w-9 h-9 rounded-lg bg-[#102B46] hover:bg-[#1B3D60] disabled:bg-slate-200 text-white flex items-center justify-center shrink-0 transition-colors"
+              className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#0284C7] to-[#0369A1] hover:from-[#0EA5E9] hover:to-[#0284C7] disabled:bg-[#CBE6F7] disabled:from-[#CBE6F7] disabled:to-[#CBE6F7] text-white flex items-center justify-center shrink-0 transition-colors"
             >
               <Send className="w-4 h-4" />
             </button>
