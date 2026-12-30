@@ -243,6 +243,7 @@ export default function App() {
             <HeroSection
               settings={settings}
               categories={categories}
+              products={products}
               totalProductCount={activeProductCount}
               onShopNow={() => {
                 const el = document.getElementById('katalog');
@@ -261,6 +262,7 @@ export default function App() {
                   navigate('products', slug);
                 }
               }}
+              onSelectProduct={setSelectedProduct}
             />
 
             <CatalogSection

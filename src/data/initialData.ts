@@ -1066,8 +1066,8 @@ export const INITIAL_BUNDLES: BundlePackage[] = [
     itemsSummary: ['Nugget Ayam Champ 500 g', 'Sosis Champ Ayam 375 g'],
     originalPrice: 64000,
     promoPrice: 54000,
-    imageUrl: ASSET_IMAGES.nugget,
-    cropStyle: {objectPosition: '36% 54%', scale: 1.06},
+    imageUrl: ASSET_IMAGES.nuggetChamp,
+    cropStyle: {objectPosition: 'center center', scale: 1},
     isActive: true,
   },
   {
@@ -1097,8 +1097,8 @@ export const INITIAL_BUNDLES: BundlePackage[] = [
     ],
     originalPrice: 175000,
     promoPrice: 149000,
-    imageUrl: ASSET_IMAGES.sosis,
-    cropStyle: {objectPosition: '48% 58%', scale: 1.08},
+    imageUrl: ASSET_IMAGES.nuggetKanzler,
+    cropStyle: {objectPosition: 'center center', scale: 1},
     isActive: true,
   },
   {

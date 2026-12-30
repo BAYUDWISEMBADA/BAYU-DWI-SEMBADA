@@ -1,5 +1,6 @@
 import {ArrowRight, ShoppingCart} from 'lucide-react';
-import type {Category, StoreSettings} from '../types.ts';
+import {ASSET_IMAGES} from '../data/initialData.ts';
+import type {Category, Product, StoreSettings} from '../types.ts';
 import {buildWhatsappUrl} from '../utils/format.ts';
 import {ShopeeIcon, WhatsAppIcon} from './BrandIcons.tsx';
 import {ProductImage} from './ProductImage.tsx';
@@ -7,19 +8,41 @@ import {ProductImage} from './ProductImage.tsx';
 interface HeroSectionProps {
   settings: StoreSettings;
   categories: Category[];
+  products: Product[];
   totalProductCount: number;
   onShopNow: () => void;
   onSelectCategory: (slug: string) => void;
+  onSelectProduct: (product: Product) => void;
 }
+
+const HERO_BRAND_IDS = [
+  {id: 'nug-05', fallbackLabel: 'Kanzler', fallbackSub: 'Crispy Nugget', fallbackImg: ASSET_IMAGES.nuggetKanzler, categorySlug: 'nugget'},
+  {id: 'nug-01', fallbackLabel: 'Champ', fallbackSub: 'Chicken Nugget', fallbackImg: ASSET_IMAGES.nuggetChamp, categorySlug: 'nugget'},
+  {id: 'nug-02', fallbackLabel: 'Fiesta', fallbackSub: 'Chicken Nugget', fallbackImg: ASSET_IMAGES.nuggetFiesta, categorySlug: 'nugget'},
+  {id: 'nug-03', fallbackLabel: 'So Good', fallbackSub: 'Chicken Nugget', fallbackImg: ASSET_IMAGES.nuggetSoGood, categorySlug: 'nugget'},
+  {id: 'nug-04', fallbackLabel: 'Belfoods', fallbackSub: 'Chicken Nugget', fallbackImg: ASSET_IMAGES.nuggetBelfoods, categorySlug: 'nugget'},
+  {id: 'sos-06', fallbackLabel: 'Kimbo', fallbackSub: 'Sosis Sapi', fallbackImg: ASSET_IMAGES.sosisKimbo, categorySlug: 'sosis'},
+] as const;
 
 export function HeroSection({
   settings,
   categories,
+  products,
   totalProductCount,
   onShopNow,
   onSelectCategory,
+  onSelectProduct,
 }: HeroSectionProps) {
-  const showcaseCats = categories.slice(0, 5);
+  const brandedShowcase = HERO_BRAND_IDS.map((slot) => {
+    const product = products.find((p) => p.id === slot.id && p.isActive);
+    return {
+      ...slot,
+      product,
+      imageUrl: product?.imageUrl || slot.fallbackImg,
+      label: product?.brand || slot.fallbackLabel,
+      sub: product ? product.name : slot.fallbackSub,
+    };
+  });
   const waUrl = buildWhatsappUrl(
     settings.whatsappNumber,
     'Halo RH Frozen Food, saya tertarik dengan produk makanan beku Anda.'
@@ -142,75 +165,42 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right column: Appetizing 5-category editorial mosaic */}
-          <div className="lg:col-span-6 grid grid-cols-6 gap-3">
-            {showcaseCats[0] && (
-              <button
-                type="button"
-                onClick={() => onSelectCategory(showcaseCats[0].slug)}
-                className="col-span-6 sm:col-span-4 relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-auto sm:min-h-[210px] group text-left ring-1 ring-[#BAE6FD]/35 hover:ring-[#7DD3FC] shadow-xl transition-all"
-              >
-                <ProductImage
-                  src={showcaseCats[0].imageUrl}
-                  alt={showcaseCats[0].name}
-                  loading="eager"
-                  className="w-full h-full"
-                  imgClassName="group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#062240]/90 via-[#062240]/20 to-transparent" />
-                <div className="absolute bottom-3 left-3.5 right-3.5">
-                  <p className="text-xs text-[#7DD3FC] font-semibold">10 Pilihan Produk</p>
-                  <p className="font-display font-bold text-lg text-white leading-snug">
-                    {showcaseCats[0].name}
-                  </p>
-                </div>
-              </button>
-            )}
-
-            {showcaseCats[1] && (
-              <button
-                type="button"
-                onClick={() => onSelectCategory(showcaseCats[1].slug)}
-                className="col-span-3 sm:col-span-2 relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-auto sm:min-h-[210px] group text-left ring-1 ring-[#BAE6FD]/35 hover:ring-[#7DD3FC] shadow-xl transition-all"
-              >
-                <ProductImage
-                  src={showcaseCats[1].imageUrl}
-                  alt={showcaseCats[1].name}
-                  loading="eager"
-                  className="w-full h-full"
-                  imgClassName="group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#062240]/90 via-[#062240]/20 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3">
-                  <p className="font-display font-bold text-base text-white leading-snug">
-                    {showcaseCats[1].name}
-                  </p>
-                </div>
-              </button>
-            )}
-
-            {showcaseCats.slice(2, 5).map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => onSelectCategory(cat.slug)}
-                className="col-span-3 sm:col-span-2 relative rounded-xl overflow-hidden aspect-[4/3] group text-left last:col-span-6 sm:last:col-span-2 ring-1 ring-[#BAE6FD]/35 hover:ring-[#7DD3FC] shadow-xl transition-all"
-              >
-                <ProductImage
-                  src={cat.imageUrl}
-                  alt={cat.name}
-                  loading="eager"
-                  className="w-full h-full"
-                  imgClassName="group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#062240]/90 via-[#062240]/20 to-transparent" />
-                <div className="absolute bottom-2.5 left-3 right-3">
-                  <p className="font-display font-bold text-sm sm:text-base text-white leading-snug truncate">
-                    {cat.name}
-                  </p>
-                </div>
-              </button>
-            ))}
+          {/* Right column: Crisp 6-brand product packaging showcase */}
+          <div className="lg:col-span-6 flex items-center">
+            <div className="w-full grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {brandedShowcase.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    if (item.product) {
+                      onSelectProduct(item.product);
+                    } else {
+                      onSelectCategory(item.categorySlug);
+                    }
+                  }}
+                  aria-label={`Lihat ${item.sub}`}
+                  className="relative rounded-xl overflow-hidden aspect-square bg-white group text-left ring-1 ring-[#BAE6FD]/50 hover:ring-2 hover:ring-[#7DD3FC] shadow-xl shadow-[#062240]/40 hover:-translate-y-0.5 transition-all"
+                >
+                  <ProductImage
+                    src={item.imageUrl}
+                    alt={`${item.sub} - ${item.label}`}
+                    loading="eager"
+                    className="w-full h-full bg-white"
+                    imgClassName="group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#062240]/92 via-[#062240]/55 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-2 left-2.5 right-2.5">
+                    <p className="font-display font-extrabold text-sm text-white leading-tight drop-shadow-sm truncate">
+                      {item.label}
+                    </p>
+                    <p className="text-[11px] text-[#BAE6FD] font-medium leading-tight truncate">
+                      {item.sub}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
